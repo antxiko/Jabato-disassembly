@@ -1,0 +1,10 @@
+B 0xc701 El final del fichero: BLOAD lo arranca, y lleva a su sitio lo que se acaba de cargar.
+D 0xc700 0xc701 sobra_antes Un byte que no se copia
+L 0xc701 sube_datos_0 El primer trozo de la base de datos, a 0x0100
+c702 las subranuras con toda la RAM (0xF978)
+c708 y las ranuras (0xF977)
+c70d donde ha cargado
+c710 donde va
+c713 cuanto
+c718 las ranuras del BASIC
+D 0xc71f 0xc721 sobran Dos bytes de mas

@@ -1,0 +1,12 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0xdac6 Lo ultimo que se ejecuta de la cinta. El interprete se carga en 0xBA00 y se usa en 0xB000, justo detras de los dibujos.
+D 0xdac5 0xdac6 sobra_antes Un byte que no se copia
+L 0xdac6 sube_interprete Lleva el interprete a su sitio y lo arranca
+D 0xdae2 0xdae4 sobran Dos bytes de mas
+C 0xdac7 donde ha cargado
+C 0xdaca donde va
+C 0xdacd 0x20C5 bytes
+C 0xdad2 las ranuras del BASIC
+C 0xdad8 y las de toda la RAM
+C 0xdadf al interprete
+C 0xdad0 copia 8389 bytes

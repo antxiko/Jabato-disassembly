@@ -1,0 +1,11 @@
+B 0xb957 El final del fichero: BLOAD lo arranca, y lleva a su sitio lo que se acaba de cargar.
+D 0xb956 0xb957 sobra_antes Un byte que no se copia
+L 0xb957 sube_dibujos_a Los dibujos, hasta 0xAFFF, y a por el interprete
+b958 las subranuras con toda la RAM (0xF978)
+b95e y las ranuras (0xF977)
+b963 donde ha cargado
+b966 donde va
+b969 cuanto
+b96e las ranuras del BASIC
+D 0xb977 0xb979 sobran Dos bytes de mas
+b974 a sube_interprete

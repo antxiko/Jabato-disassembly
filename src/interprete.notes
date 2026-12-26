@@ -1,0 +1,2156 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0xb000 ===== EL INTERPRETE DAAD =====
+B 0xb000 No sabe nada de Jabato: es el mismo, byte a byte, en las dos partes. Lee la base de datos que hay en 0x0100 (src/aventura_a.asm y aventura_b.asm) y
+B 0xb000 los dibujos, cuya cabecera esta en 0xAFEF. IX apunta siempre a las marcas (0xD0C5): (ix+n) es la marca n, y por debajo de cero van sus variables.
+L 0xb000 empieza
+D 0xb003 0xb005 cuanto_ocupa Lo que mide el interprete: 0x20C5
+F 0xb003 w1
+L 0xb005 rutina_externa La orden EXTERN llama aqui; en este juego es un ret
+D 0xb006 0xb008 sin_uso Dos ceros
+D 0xb008 0xb00a ranuras_guardadas Las ranuras con la BIOS y con toda la RAM. Las pone sube_interprete
+D 0xb00a 0xb00c colores_basic El borde y la tinta con que se deja el BASIC
+L 0xb00c error_5 Los errores del juego: salen como "Game Error" y un numero
+L 0xb00e error_seguido
+L 0xb010 error_3
+L 0xb012 error_d Quita lo que haya en la pila y se vuelve con el error D
+L 0xb01f sale_con_error
+L 0xb041 otra_partida Vuelve al principio
+L 0xb05d di_el_error Escribe "BREAK", "I/O Error" o "Game Error"
+D 0xb092 0xb0af textos_de_error "BREAK", "I/O Error " y "Game Error ", con los bits al reves
+F 0xb092 6,5,7,11
+L 0xb0af al_principio Pantalla, ventanas y marcas, como al arrancar
+L 0xb0fc marcas_a_cero
+L 0xb121 coloca_objetos Cada objeto, donde dice la base de datos
+L 0xb132 describe La orden DESC: la localidad donde se esta, y despues el proceso 1
+L 0xb165 a_oscuras Dice el mensaje del sistema 0
+L 0xb175 con_luz El dibujo y la descripcion
+L 0xb197 procesos_1_y_2
+L 0xb19c turno El proceso 2, las cuentas atras y a pedir una orden
+L 0xb1e3 pide_orden Pide la orden al jugador, o sigue con la que quedaba
+L 0xb20d mira_conexiones Si nadie ha hecho caso a la orden, prueba con las conexiones de la localidad
+L 0xb21b no_puedes "No puedes ir" o "No puedes hacer eso", mensajes 7 y 8
+L 0xb22f ejecuta_proceso Ejecuta el proceso A desde el principio
+L 0xb241 fila_siguiente La fila siguiente del proceso: verbo, nombre y donde estan sus ordenes
+L 0xb245 se_acaba_el_proceso Vuelve al que lo llamo, o a DOALL
+L 0xb24f fin_de_procesos
+L 0xb25d mira_verbo
+L 0xb26d mira_nombre
+L 0xb273 fila_que_no_es
+L 0xb278 fila_que_si
+L 0xb27d orden_siguiente Ejecuta la orden de (BC): busca su rutina en la tabla 0xB9DC
+B 0xb2b5 ===== LAS ORDENES =====
+B 0xb2b5 A, el primer parametro (ya leido de la marca si la orden lleva el bit 7); HL, la marca A; DE, donde esta el objeto A. Las que preguntan siguen
+B 0xb2b5 en 0xB31C si es que si y en 0xB2C8 si es que no; las que hacen algo acaban en 0xB558, o en 0xB559 si no llevan parametro.
+L 0xb2b5 o_at Cierta si se esta en la localidad A
+L 0xb2bc o_notat Cierta si no
+L 0xb2c3 o_atgt Cierta si la localidad es mayor
+L 0xb2c8 condicion_falsa No se cumple: a la fila siguiente
+L 0xb2cc o_atlt Cierta si es menor
+L 0xb2d5 o_present Cierta si el objeto esta aqui o encima
+L 0xb2e1 o_absent Cierta si no
+L 0xb2ed o_worn Cierta si va puesto
+L 0xb2f4 o_notworn Cierta si no
+L 0xb2fb o_carried Cierta si se lleva encima
+L 0xb302 o_notcarr Cierta si no
+L 0xb309 o_chance Cierta A veces de cada cien
+L 0xb311 o_zero Cierta si la marca vale 0
+L 0xb317 o_notzero Cierta si no
+L 0xb31b cierta_salta_uno
+L 0xb31c condicion_cierta Se cumple: la orden siguiente
+L 0xb320 o_eq Cierta si la marca vale eso
+L 0xb327 o_same Cierta si las dos marcas son iguales
+L 0xb32c o_noteq Cierta si no lo vale
+L 0xb333 o_notsame Cierta si son distintas
+L 0xb338 o_gt Cierta si vale mas
+L 0xb33f o_lt Cierta si vale menos
+L 0xb348 o_adject1
+L 0xb350 o_adverb
+L 0xb355 o_prep
+L 0xb35a o_noun2
+L 0xb35f o_adject2
+L 0xb364 o_nada La 18 no hace nada
+L 0xb367 o_desc Vuelve a describir la localidad
+L 0xb36f o_quit Pregunta si se quiere dejar
+L 0xb384 dice_y_acaba El mensaje del sistema L, y se acaba
+L 0xb38b o_done Acaba el proceso
+L 0xb393 o_ok "Vale", y acaba
+L 0xb397 o_anykey Espera una tecla
+L 0xb39f o_turns Dice los turnos que van
+L 0xb3c5 o_score Dice la puntuacion
+L 0xb3d5 o_cls Borra la ventana
+L 0xb3db o_dropall Deja todo
+L 0xb3f3 o_autog Coge lo que nombra la orden
+L 0xb404 o_get Coge el objeto A
+L 0xb414 mira_lo_que_pesa Mira si se puede con el
+L 0xb42c coge_si_cabe Mira si cabe
+L 0xb441 dice_y_sigue Dice el mensaje L y sigue
+L 0xb452 o_autod Deja lo que nombra la orden
+L 0xb458 o_drop Deja el objeto A
+L 0xb47a o_autow Se pone lo que nombra la orden
+L 0xb488 no_lo_tienes
+L 0xb48f o_wear Se pone el objeto A
+L 0xb4b0 o_autor Se quita lo que nombra la orden
+L 0xb4bc o_remove Se quita el objeto A
+L 0xb4e0 o_pause Espera A interrupciones, o una tecla
+L 0xb4e8 o_timeout
+L 0xb4f2 o_goto Va a la localidad A
+L 0xb4f7 o_message El mensaje A, con un salto detras
+L 0xb4fb o_mes El mensaje A
+L 0xb506 o_sysmess El mensaje del sistema A
+L 0xb50f escribe_el_texto_n Escribe el texto A de la tabla HL
+L 0xb522 o_destroy El objeto, a ninguna parte
+L 0xb532 o_create El objeto, aqui
+L 0xb53e o_swap Cambia de sitio dos objetos
+L 0xb552 o_set La marca, a 255
+L 0xb556 o_clear La marca, a 0
+L 0xb558 orden_hecha Con un parametro: lo salta
+L 0xb559 orden_hecha_0 Sin el
+L 0xb561 o_plus Suma a la marca
+L 0xb56b o_minus Resta de la marca
+L 0xb576 o_let Pone la marca
+L 0xb579 marca_nueva Pone E en la marca A; si es la 38, mira que la localidad exista
+L 0xb58e o_newline
+L 0xb593 o_print El numero de la marca A
+L 0xb599 o_isat Cierta si el objeto esta en ese sitio
+L 0xb5a6 o_isnotat Cierta si no
+L 0xb5b3 o_place Lleva el objeto A al sitio del segundo parametro
+L 0xb5c0 o_puto
+L 0xb5c9 o_copyfo Un objeto, a donde diga una marca
+L 0xb5d3 o_copyoo Un objeto, a donde este otro
+L 0xb5dc mueve_objeto
+L 0xb5f0 o_copyff Una marca, en otra
+L 0xb5f1 o_copyof Donde esta el objeto, a una marca
+L 0xb5f7 segunda_marca La marca del segundo parametro
+L 0xb607 o_add Suma una marca a otra
+L 0xb60d o_sub Resta una marca de otra
+L 0xb613 o_listobj Lista lo que hay aqui
+L 0xb620 o_extern
+L 0xb628 o_beep Aqui no suena
+L 0xb62b o_paper
+L 0xb638 o_ink
+L 0xb64c o_border
+L 0xb654 color_de_la_tabla El color A de la tabla de los dibujos
+L 0xb660 o_parse Lee lo que se le ha dicho a otro personaje
+L 0xb66f o_listat Lista lo que hay en el sitio A
+L 0xb67d o_process Ejecuta el proceso A y vuelve
+L 0xb6a7 error_6
+L 0xb6ac o_redo El mismo proceso, desde el principio
+L 0xb6b6 o_mode
+L 0xb6c5 o_time
+L 0xb6cf o_prompt
+L 0xb6d5 o_graphic
+L 0xb6ed o_ability
+L 0xb6f8 o_input
+L 0xb703 junta_bits
+L 0xb70f o_picture Pinta el dibujo A en su ventana
+L 0xb737 o_saveat
+L 0xb74b o_backat
+L 0xb75b pon_el_cursor
+L 0xb762 o_printat Lleva el cursor a esa fila y esa columna
+L 0xb782 o_window Escribe en la ventana A
+L 0xb78a o_winat Donde empieza la ventana
+L 0xb79f o_winsize Lo que mide
+L 0xb7b3 o_notdone
+L 0xb7ba o_doall Repite la orden con cada objeto de un sitio
+L 0xb7ce doall_siguiente El objeto siguiente de los que hay en ese sitio
+L 0xb815 o_weigh El peso del objeto A, en otra marca
+L 0xb822 o_weight
+L 0xb829 o_random Un numero al azar en la marca A
+L 0xb833 o_autop Mete en A lo que nombra la orden
+L 0xb83a o_putin Mete el objeto A en otro
+L 0xb862 o_autot Saca de A lo que nombra la orden
+L 0xb87c o_takeout Saca el objeto A de otro
+L 0xb8ab dice_el_sitio Escribe el mensaje L y el nombre del objeto A
+L 0xb8be o_whato Busca el objeto que nombra la orden
+L 0xb8c8 o_reset Los objetos, a su sitio
+L 0xb8f5 o_notdone_2
+L 0xb8fd o_move Lleva la marca A por la conexion del verbo
+L 0xb910 o_end Se acaba: otra partida, o al BASIC
+L 0xb934 o_ramsave Guarda la partida en la memoria
+L 0xb944 o_ramload Vuelve a la guardada, hasta la marca A
+L 0xb95f copia_objetos Copia los 256 sitios de los objetos
+L 0xb96e o_save Graba la partida
+L 0xb997 o_load Carga una partida
+L 0xb9a6 pide_el_nombre Pide el nombre del fichero y lo apunta en su ficha
+D 0xb9cd 0xb9d4 ficha_de_cinta "TJG" (Tim Gilberts, el autor), 0x200 bytes desde 0xD0C5
+D 0xb9d4 0xb9dc nombre_de_fichero "DAADV1.0", hasta que se pide otro
+F 0xb9d4 8
+D 0xb9dc 0xbab6 tabla_de_ordenes Las 109 rutinas, por su numero
+F 0xb9dc w8
+B 0xbab6 ===== OBJETOS =====
+L 0xbab6 peso_que_llevas En H, lo que pesan los objetos que llevas y los puestos
+L 0xbadc peso_de_objeto Lo que pesa el objeto L, con lo que lleve dentro
+L 0xbae8 pesa_con_lo_de_dentro
+L 0xbb28 o_255_es_aqui Un 255 quiere decir la localidad donde se esta
+L 0xbb2f se_puede_poner C, el objeto se puede poner
+L 0xbb3b ficha_del_peso El peso y las clases del objeto E
+L 0xbb43 donde_esta Donde esta el objeto A
+L 0xbb4c busca_lo_que_llevas Busca el objeto entre lo que llevas; Z, no
+L 0xbb56 busca_en_dos_sitios Busca el objeto que nombra la orden, por orden de sitios
+L 0xbb8d busca_en_un_sitio Busca el objeto en el sitio B; C, esta
+L 0xbb9b mismo_adjetivo Mira que el adjetivo coincida; Z, si
+L 0xbba8 este_es_el_objeto Apunta en las marcas 51 a 57 el objeto y lo que se sabe de el
+L 0xbbe9 busca_nombre El objeto siguiente que se llame asi; C, lo hay
+L 0xbc11 lista_objetos "Aqui hay...", con comas y una "y" al final
+L 0xbc5c uno_de_la_lista Un objeto de la lista, con su coma si toca
+L 0xbc90 fin_de_la_lista El punto final
+L 0xbc9f busca_conexion C, la hay: en A, a donde lleva
+B 0xbcb9 ===== LEER LO QUE ESCRIBE EL JUGADOR =====
+L 0xbcb9 lee_entre_comillas PARSE: lo que se le dice a alguien
+L 0xbcc5 lee_orden Saca de la frase el verbo, los nombres, los adjetivos y lo demas
+L 0xbce3 marcas_de_la_frase Pone a 255 las marcas de la frase
+L 0xbd02 palabra_a_palabra
+L 0xbd57 fin_de_frase
+L 0xbd87 guarda_el_pronombre
+L 0xbdac clase_de_palabra Que hacer segun sea verbo, adverbio, nombre...
+L 0xbdc3 acaba_en_lo Los verbos que acaban en LO, LA, LOS o LAS llevan dentro el nombre de antes
+L 0xbde3 es_adverbio
+L 0xbdf8 es_preposicion
+L 0xbe0a es_nombre
+L 0xbe42 segundo_nombre
+L 0xbe75 busca_palabra Las cinco primeras letras, en el vocabulario
+L 0xbea6 compara_palabra
+L 0xbec8 salta_espacios Salta los espacios
+L 0xbecf es_letra C, es una letra
+L 0xbee3 es_cifra NC, es una cifra
+B 0xbeea ===== ESCRIBIR =====
+L 0xbeea nombre_del_objeto Escribe el nombre del objeto A cambiando "un" por "el"
+L 0xbf20 letra_quiza_mayuscula Escribe la letra, en mayuscula si toca
+L 0xbf2b un_por_el
+L 0xbf3b letra_del_nombre La letra siguiente del nombre; Z, un espacio
+L 0xbf4b sitio_del_proceso Donde empieza el proceso A
+L 0xbf53 sitio_del_objeto El nombre del objeto L
+L 0xbf5b sitio_del_sistema El mensaje del sistema L
+L 0xbf60 lee_de_la_tabla La direccion L de la tabla DE
+L 0xbf6a al_azar Un numero de 1 a 100 en H
+L 0xbf8d escribe_byte El numero E
+L 0xbf8f escribe_numero El numero DE
+L 0xbfb7 una_cifra Una cifra: las veces que cabe DE
+D 0xbfd0 0xbfd5 sin_uso_2 Un trozo de codigo al que nadie salta
+F 0xbfd0 5
+L 0xbfd5 mensaje_del_sistema El mensaje del sistema L
+L 0xbfda con_salto_detras
+L 0xbfde escribe_texto El texto de HL: al reves de bits; el "_" y la "@" se cambian por el objeto
+L 0xc004 letra_siguiente
+L 0xc007 fin_del_texto
+B 0xc013 ===== PEDIR UNA LINEA =====
+L 0xc013 pide_linea Con uno de los cuatro mensajes de peticion, al azar
+L 0xc03d edita_linea Pide una linea al jugador, con el mensaje L
+L 0xc0a9 espera_tecla
+L 0xc0d1 mira_tecla
+D 0xc100 0xc114 letras_espaniolas Las letras con acento: la del MSX y la del juego
+F 0xc100 2
+L 0xc114 mete_letra Mete la letra E donde esta el cursor
+L 0xc160 linea_acabada
+L 0xc1d2 cursor_izquierda
+L 0xc1eb cursor_derecha
+L 0xc1fc borra_letra
+L 0xc23b escribe_el_resto Escribe lo que queda de linea desde HL
+L 0xc24a vuelve_atras Lleva el cursor a su sitio
+L 0xc260 cuantas_lineas Las lineas que ocupa lo escrito
+L 0xc280 cuanto_cabe Las letras que caben en lo que queda de ventana
+L 0xc2a8 pulsa_una_tecla
+L 0xc2c6 lee_tecla Espera una tecla
+L 0xc2d1 lee_tecla_o_tiempo
+L 0xc2e1 espera_DE DE interrupciones, o una tecla
+B 0xc300 ===== LAS VENTANAS =====
+L 0xc300 pon_ventana La ventana A: guarda los 16 bytes de la de ahora y trae los suyos
+L 0xc32f ficha_de_ventana Donde se guarda la ventana A
+L 0xc33b limpia_si_toca Borra la ventana, si la marca 29 lo pide
+L 0xc340 limpia_ventana Borra la ventana y lleva el cursor arriba
+L 0xc350 cursor_al_principio Lleva el cursor a la esquina de la ventana
+L 0xc369 mueve_el_cursor Lleva el cursor a la fila D y la columna E, si caen dentro
+L 0xc39c recorta_la_ventana Que la ventana no se salga de la pantalla
+L 0xc3c0 salto_de_linea Escribe un salto de linea
+L 0xc3c2 escribe_letra La letra A; de la 128 en adelante, un trozo de los que se repiten
+L 0xc3ed letra_suelta Junta las letras hasta tener la palabra, para no partirla
+L 0xc440 es_un_salto
+L 0xc454 es_un_mando
+L 0xc482 linea_nueva Baja de linea y cuenta las que van
+L 0xc487 cuenta_lineas "(mas...)" al llenarse la ventana
+L 0xc4e4 letra_a_la_ventana Escribe la letra y mira si se ha llenado la linea
+L 0xc50c suelta_la_palabra Escribe la palabra que estaba esperando; si no cabe, en la linea siguiente
+L 0xc54b olvida_la_palabra Vacia la palabra pendiente
+L 0xc55a pinta_letra Pinta la letra A, o hace el salto o el borrado
+L 0xc577 quita_el_cursor Quita el cursor, si estaba
+L 0xc57c pon_cursor Pinta un "_" en el sitio de la letra
+L 0xc589 atras Una letra hacia atras
+L 0xc5b4 baja_de_linea Al principio de la linea siguiente
+L 0xc5e5 dibuja_letra Letras de seis puntos: caben 42 por linea, a caballo entre dos bytes
+L 0xc656 una_linea_de_letra
+D 0xc699 0xc6b9 corre_letra Cuatro trozos de codigo, uno por cada manera de caer la letra
+F 0xc699 8
+D 0xc6b9 0xc6c1 mascaras_de_letra Lo que se borra en cada caso
+F 0xc6b9 2
+L 0xc6c1 cursor_visible Enseniar el cursor
+L 0xc6d1 cursor_oculto Esconder el cursor
+L 0xc6db sube_la_ventana Corre el texto una linea hacia arriba, leyendo y escribiendo en la VRAM
+L 0xc73f borra_la_ventana Borra la ventana entera
+L 0xc749 borra_filas Borra B filas desde la C
+L 0xc778 ancho_en_bytes Cuantas casillas ocupa la ventana a lo ancho
+D 0xc7a3 0xc7b3 casillas Las casillas de mas segun donde empiece y acabe la ventana
+F 0xc7a3 4
+L 0xc7b3 sitio_de_la_fila La direccion donde empieza la fila en la ventana
+L 0xc7d3 letra_a_punto La columna A, en casillas: tres por cada cuatro letras
+D 0xc7e1 0xc7e2 un_ret Un ret suelto, al que nadie salta
+L 0xc7e2 fila_a_direccion La fila A, como direccion de la VRAM
+L 0xc7e6 para_escribir Prepara la VRAM para escribir en HL
+L 0xc7f3 para_leer Prepara la VRAM para leer de HL
+L 0xc7fe pon_borde El borde, de color A
+L 0xc80a con_la_bios Pone la BIOS
+L 0xc811 con_toda_la_ram Pone toda la RAM
+L 0xc818 un_halt Espera una interrupcion
+B 0xc81a ===== LA CINTA =====
+L 0xc81a graba Graba la partida en la cinta
+L 0xc83c graba_bloque Graba un bloque de BC bytes desde DE
+L 0xc86c cinta_cortada Se ha pulsado CTRL+STOP
+L 0xc87c carga Carga la partida de la cinta
+L 0xc8fe lee_bloque Lee un bloque de BC bytes en DE; NZ, no era ese
+L 0xc94a cinta_mal Error de cinta
+L 0xc955 escribe_b_letras Escribe B letras desde HL
+D 0xc95d 0xc971 texto_de_carga "Nombre: Cargando..."
+F 0xc95d 8,12
+B 0xc971 ===== LOS DIBUJOS =====
+B 0xc971 Son listas de ordenes, las mismas que usaba el Spectrum: PLOT, LINE, FILL, GOSUB, TEXT, PAPER, INK y el final. src/dibujos_a.asm las lleva escritas.
+L 0xc971 dibujo_de_localidad El dibujo de la localidad E, si lo tiene
+L 0xc975 pinta_dibujo El dibujo E
+L 0xc9a8 ventana_del_dibujo Prepara la ventana del dibujo E
+L 0xc9ba prepara_dibujo La trama, el borde y la ventana del dibujo
+L 0xc9c8 pon_ventana_del_dibujo Los colores y la ventana que pide el dibujo
+L 0xc9f1 dibujo_sin_ventana
+L 0xc9f6 recorre_dibujo Va orden a orden por el dibujo E
+L 0xca1f ficha_del_dibujo Los seis bytes de ventana del dibujo E
+L 0xca2b avanza_3 Salta tres bytes de dibujo
+L 0xca30 avanza_1 Salta uno. Nadie la llama
+L 0xca32 avanza_E Salta E bytes de dibujo
+L 0xca36 orden_de_dibujo Ejecuta la orden de dibujo de IX
+D 0xca4d 0xca5d tabla_de_dibujo Las ocho ordenes: PLOT, LINE, FILL, GOSUB, TEXT, PAPER, INK y el final
+F 0xca4d w8
+L 0xca5d d_plot
+L 0xca6e d_line
+L 0xca81 traza_la_linea
+L 0xcaa7 modo_de_trazo Como se pinta: poner, quitar o cambiar
+L 0xcabc d_fill
+D 0xcadb 0xcae3 trama_llena Ocho bytes 0xFF: relleno liso
+L 0xcae3 fill_con_trama
+L 0xcb03 pinta_un_bloque Cambia el color de un rectangulo de casillas
+L 0xcb56 d_gosub
+L 0xcbaa d_text
+L 0xcc30 d_paper
+L 0xcc44 d_ink
+L 0xcc64 cambia_el_color Cambia medio byte de color y apunta su mascara
+L 0xcc6b d_fin
+L 0xcc87 punto_nuevo El punto a donde lleva el desplazamiento
+L 0xccb5 lee_desplazamiento Lo que se mueve, con su escala y sus signos
+L 0xcce0 a_escala Multiplica por B y divide entre ocho: los trozos se pueden pintar mas pequenios
+L 0xccf4 rellena Rellena desde un punto, linea a linea, con la trama
+L 0xce72 mascara_del_punto El bit del punto, y su direccion
+D 0xce7f 0xce87 puntos Un bit por columna
+F 0xce7f 8
+L 0xce87 recta De un punto a otro
+L 0xcecb pinta_punto Pinta el punto (C, B)
+L 0xcef4 pinta_color Pone el color en el byte de ese punto
+L 0xcf0c punto_a_direccion La direccion del punto (C, B)
+D 0xcf27 0xcf31 var_dibujo Por donde va el dibujo, su escala, sus signos y la pila guardada
+B 0xcf31 El arranque. Se ejecuta una vez: despues, en este sitio se guarda la linea que escribe el jugador.
+L 0xcf31 arranca
+D 0xcf5f 0xcfaa resto_de_linea El sitio de la linea
+F 0xcf60 16
+D 0xcfaa 0xcfd0 var_linea La linea y los dibujos: donde esta el cursor, cuantas letras, colores, y 16 bytes para pintar letras
+F 0xcfaa 16
+D 0xcfd0 0xcff8 palabra_pendiente La palabra que se esta juntando, hasta 40 letras
+F 0xcfd0 16
+D 0xcff8 0xd009 var_frase Por donde va la frase, los procesos abiertos y el DOALL
+D 0xd009 0xd0a9 ventanas_guardadas Diez fichas de 16 bytes, una por ventana
+F 0xd009 16
+D 0xd0a9 0xd0ac var_azar El numero al azar y la ventana de ahora
+D 0xd0ac 0xd0c5 var_ventana La ventana de ahora, y por debajo de las marcas, el estado del interprete
+F 0xd0ac 16
+C 0xb01f con que error
+C 0xb022 donde empiezan los datos de la partida
+C 0xb030 a la ventana 8
+C 0xb03b suelta lo que quede por escribir
+C 0xb04b la linea, vacia
+C 0xb050 120 letras por linea
+C 0xb058 0: no hay a donde volver, a empezar
+C 0xb06f 101: se corto la cinta
+C 0xb076 102: la cinta va mal
+C 0xb0b3 la pila del principio
+C 0xb0b6 SCREEN 2
+C 0xb0be los tres colores: borde, fondo y tinta
+C 0xb0ca CHGCLR
+C 0xb0ce CLS
+C 0xb0dc las nueve primeras ventanas, como la novena
+C 0xb106 248 marcas a cero
+C 0xb10c el pronombre, sin nombre
+C 0xb10f y su adjetivo
+C 0xb112 cuatro objetos como mucho
+C 0xb116 diez de fuerza
+C 0xb11a los dibujos, puestos
+C 0xb127 254: encima
+C 0xb129 255: se acabo la lista
+C 0xb12d uno mas
+C 0xb133 la ventana 0
+C 0xb136 una cuenta atras
+C 0xb13e hay luz?
+C 0xb14b el objeto 0 es la luz: aqui, encima o puesto
+C 0xb16b solo si no hay luz
+C 0xb182 la localidad, por dos
+C 0xb18b la ventana 1
+C 0xb1a1 las cuentas atras: marcas 5 a 10
+C 0xb1c7 a oscuras
+C 0xb1cf y sin luz
+C 0xb1ea se acabo el tiempo?
+C 0xb1ee "el tiempo pasa..."
+C 0xb1f0 no se ha entendido
+C 0xb1f7 un turno mas
+C 0xb206 alguien ha hecho caso?
+C 0xb21d de la 14 en adelante no son direcciones
+C 0xb22f guarda la pila: DESC la recupera de golpe
+C 0xb233 cual
+C 0xb236 donde empieza
+C 0xb23a un cero en la pila: aqui se acaba
+C 0xb23b sin DOALL
+C 0xb23e el primero
+C 0xb242 un cero: se acabo el proceso
+C 0xb245 el proceso que llamo
+C 0xb248 cero: no lo llamo nadie
+C 0xb24a la fila y la orden donde estaba
+C 0xb258 uno menos abierto
+C 0xb25a y a la fila siguiente
+C 0xb25d el verbo de la fila
+C 0xb25f 255: vale cualquiera
+C 0xb261 cualquiera
+C 0xb266 es el que se ha escrito?
+C 0xb268 el nombre
+C 0xb269 cualquiera
+C 0xb26d es el que se ha escrito?
+C 0xb272 los tres bytes que quedan
+C 0xb279 donde estan sus ordenes
+C 0xb27b BC, sus ordenes
+C 0xb27e 255: se acabaron las ordenes
+C 0xb282 la apunta
+C 0xb285 donde va la fila
+C 0xb288 no hay mas de 109
+C 0xb291 el parametro
+C 0xb295 dos bytes por orden
+C 0xb298 la rutina
+C 0xb29a y se mete en la pila para saltar con el ret
+C 0xb29e lleva el bit 7? el parametro es una marca
+C 0xb2a4 la marca que dice el parametro
+C 0xb2aa donde esta el objeto A
+C 0xb2af y la marca A
+C 0xb2b4 salta a la rutina
+C 0xb2d5 donde esta
+C 0xb2db encima o puesto
+C 0xb2e1 donde esta
+C 0xb2e7 encima o puesto
+C 0xb2fc 254: encima
+C 0xb303 254: encima
+C 0xb309 menor que el numero al azar?
+C 0xb30d no ha tocado
+C 0xb36f la pregunta
+C 0xb372 lo escrito
+C 0xb376 la primera letra
+C 0xb377 la "S" de si
+C 0xb37e no es la "S"
+C 0xb3ab "jugadas"
+C 0xb3b4 "jugada", y una "s" si son mas
+C 0xb3b8 en plural
+C 0xb3e3 255: no hay mas objetos
+C 0xb3e8 puesto o encima
+C 0xb3ec aqui
+C 0xb3f0 el siguiente
+C 0xb3f7 primero aqui, luego encima y luego puesto
+C 0xb3fe "no hay de eso"
+C 0xb40a ya lo tienes
+C 0xb40f ya no esta aqui
+C 0xb414 lo que pesa
+C 0xb417 con lo que lleve dentro
+C 0xb41a y lo que ya se lleva
+C 0xb41f no puedes con tanto peso
+C 0xb420 mas de 255
+C 0xb42a pasa de lo que se aguanta
+C 0xb431 cuantos llevas
+C 0xb437 ya no te caben mas
+C 0xb43b encima
+C 0xb43d uno mas
+C 0xb441 "has cogido"
+C 0xb449 hace que el DOALL acabe
+C 0xb44c el tope, y no hay mas
+C 0xb45c puesto?
+C 0xb464 esta en el suelo?
+C 0xb46d no lo tienes
+C 0xb46f aqui se queda
+C 0xb473 uno menos
+C 0xb476 "has dejado"
+C 0xb486 "no lo tienes puesto"
+C 0xb493 ya lo llevas
+C 0xb4a8 no se puede poner
+C 0xb4aa "te has puesto"
+C 0xb4b1 puesto?
+C 0xb4b9 "no lo tienes"
+C 0xb4d0 se puede quitar?
+C 0xb4d6 encima otra vez
+C 0xb4db "te has quitado"
+C 0xb4f7 con un salto detras
+C 0xb4ff no hay tantos
+C 0xb511 dos bytes por texto
+C 0xb518 escribe
+C 0xb529 252: en ninguna parte
+C 0xb538 aqui
+C 0xb53e el segundo
+C 0xb546 su sitio
+C 0xb54d el del primero
+C 0xb550 cambia uno por otro
+C 0xb567 el tope es 255
+C 0xb570 y el suelo, cero
+C 0xb57b la marca 38 es la localidad
+C 0xb585 no existe
+C 0xb5b3 el objeto
+C 0xb5c4 el ultimo nombrado
+C 0xb5d3 el sitio del primero
+C 0xb5d5 el segundo
+C 0xb5dd se llevaba?
+C 0xb5e1 uno menos
+C 0xb5e5 252 a 255: los que se llevan encima
+C 0xb5e9 uno mas
+C 0xb5f9 el segundo parametro
+C 0xb602 donde esta el primero
+C 0xb65d detras del cero
+C 0xb682 no hay tantos
+C 0xb688 donde empieza
+C 0xb68f uno mas abierto
+C 0xb699 el proceso de ahora
+C 0xb6bc los tres bits de abajo, el juego de letras
+C 0xb6e1 bits 3 a 6 de la marca 29
+C 0xb713 no hay tantos dibujos
+C 0xb720 los apunta
+C 0xb724 sin partir palabras
+C 0xb728 de fuera de las localidades
+C 0xb743 donde esta el cursor
+C 0xb772 la fila
+C 0xb778 la columna
+C 0xb78a 24 filas
+C 0xb795 42 columnas
+C 0xb7c3 un DOALL dentro de otro: error
+C 0xb7d0 255 y 0: la senial de DOALL
+C 0xb7d9 el objeto
+C 0xb7da el sitio
+C 0xb7e0 no quedan mas
+C 0xb7e5 menos el que se haya exceptuado
+C 0xb7e9 su adjetivo
+C 0xb7ea para el que venga despues
+C 0xb801 el objeto, como si se hubiera nombrado
+C 0xb80a ya no hay DOALL
+C 0xb83e puesto?
+C 0xb847 esta aqui?
+C 0xb84d se lleva encima?
+C 0xb854 el otro objeto
+C 0xb857 uno menos
+C 0xb85a "en"
+C 0xb86b aqui
+C 0xb88a esta dentro?
+C 0xb88f donde esta ese
+C 0xb8a1 "en" o "de"
+C 0xb8d9 encima o puesto se quedan
+C 0xb8e6 estaba aqui? se lleva alla
+C 0xb910 "vas a jugar otra vez?"
+C 0xb916 la "N"
+C 0xb91d si: otra partida
+C 0xb920 "adios"
+C 0xb92b un segundo
+C 0xb933 y al BASIC
+C 0xb937 ya hay algo guardado
+C 0xb93f las 256 marcas y los objetos
+C 0xb959 hasta la marca que diga
+C 0xb973 si falla, aqui se sigue
+C 0xb980 "prepara la cinta"
+C 0xb9b2 RETURN
+C 0xb9c2 con espacios
+C 0xbac4 encima o puesto
+C 0xbac9 con lo que tenga dentro
+C 0xbad5 el siguiente
+C 0xbadc en A', cuantos van uno dentro de otro
+C 0xbaee seis bits
+C 0xbafa pesa cero, y no cuenta lo de dentro
+C 0xbafe diez como mucho
+C 0xbb0e donde esta cada uno
+C 0xbb0f lo que hay dentro
+C 0xbb20 con el tope en 255
+C 0xbb63 255: no se ha nombrado ninguno
+C 0xbb81 en ningun sitio
+C 0xbb85 esta
+C 0xbbbf no hay tantos: error
+C 0xbbc5 el bit 7: se puede poner
+C 0xbbca el 6: guarda cosas
+C 0xbc0c sin adjetivo, vale
+C 0xbc25 donde esta el objeto C
+C 0xbc27 se acabaron
+C 0xbc2b es del sitio que se lista?
+C 0xbc34 el primero?
+C 0xbc42 "aqui hay", si toca
+C 0xbc4d en columna o seguidos
+C 0xbc6c la coma
+C 0xbc86 la "y"
+C 0xbc90 y el punto
+C 0xbc92 "nada"
+C 0xbca5 dos bytes por localidad
+C 0xbcac 255: no hay mas
+C 0xbcaf es la palabra?
+C 0xbcb2 la palabra siguiente
+C 0xbcbe no hay comillas
+C 0xbcd3 y pide otra linea
+C 0xbcf2 el nombre y su adjetivo
+C 0xbcf6 el segundo y el suyo
+C 0xbd06 una comilla: lo que sigue es para otro
+C 0xbd0f el final de la linea
+C 0xbd3c lo que va entre comillas
+C 0xbd4e la segunda comilla
+C 0xbd6c no hay mas ordenes
+C 0xbd7f de la 20 en adelante no valen como verbo
+C 0xbd99 el del segundo nombre
+C 0xbda2 los nombres de menos de 50 no cuentan para el pronombre
+C 0xbda6 el pronombre sera este
+C 0xbdae 5: conjuncion, se acaba la frase
+C 0xbdc9 la "s" del plural
+C 0xbdcf "a" u "o"
+C 0xbdd9 y una "l" delante
+C 0xbddb y se lee otra vez, como nombre
+C 0xbdfc solo cuenta la primera
+C 0xbe12 adjetivo
+C 0xbe16 nombre
+C 0xbe1a pronombre
+C 0xbe2b el nombre
+C 0xbe5f y el segundo
+C 0xbe77 donde se junta
+C 0xbe7a cinco letras
+C 0xbe82 de cinco en cinco
+C 0xbe87 con los bits al reves, como el vocabulario
+C 0xbe90 las demas letras se saltan
+C 0xbe9a el vocabulario
+C 0xbeaa un cero: no esta
+C 0xbebe no es esta: a la siguiente
+C 0xbecf letras, cifras y las del espaniol
+C 0xbed5 las letras con acento, de la 16 a la 31
+C 0xbedc de la A
+C 0xbee0 a la Z
+C 0xbee3 del 0
+C 0xbee6 al 9
+C 0xbeeb hay tantos?
+C 0xbef4 las dos primeras letras se saltan
+C 0xbf03 "U"
+C 0xbf07 "u"
+C 0xbf0b y la "n"
+C 0xbf14 "el"
+C 0xbf2c "la"
+C 0xbf31 la letra de antes
+C 0xbf3c el final
+C 0xbf40 o un punto
+C 0xbf6c por 101
+C 0xbf72 la semilla
+C 0xbf87 hasta que no sea cero
+C 0xbf96 de diez mil en diez mil
+C 0xbfae la ultima, siempre
+C 0xbfbe lo que sobra
+C 0xbfbf uno de mas
+C 0xbfc2 los ceros de delante no se escriben
+C 0xbfe0 el final
+C 0xbfe8 el "_": el objeto, en minusculas
+C 0xbfed la "@": en mayusculas
+C 0xc02c tres de cada diez, el primero
+C 0xc031 tres de cada diez, el segundo
+C 0xc036 tres de cada diez, el tercero
+C 0xc03a y uno de cada diez, el cuarto
+C 0xc04d la ventana de antes
+C 0xc055 la ventana donde se escribe
+C 0xc08a sigue la linea que quedo a medias?
+C 0xc09b ninguna letra
+C 0xc0b9 sin tiempo
+C 0xc0ce se acabo el tiempo
+C 0xc0d4 borrar
+C 0xc0d9 cursor a la izquierda
+C 0xc0de y a la derecha
+C 0xc0e3 RETURN
+C 0xc0f5 busca la tecla en la tabla
+C 0xc0fa es esa?
+C 0xc114 la del juego
+C 0xc118 ya no caben mas
+C 0xc11f de la 17
+C 0xc124 a la Z
+C 0xc128 de la a
+C 0xc12d a la z
+C 0xc148 hace sitio
+C 0xc14a una letra mas
+C 0xc1a8 las cinco vocales con acento
+C 0xc1ac las letras con acento, en mayuscula
+C 0xc1bc a mayusculas
+C 0xc1df el cursor, una menos
+C 0xc1f4 una mas
+C 0xc20a hasta el final de la linea
+C 0xc218 junta lo de detras
+C 0xc22e un espacio donde estaba la ultima
+C 0xc28d columnas por filas
+C 0xc2ca CHGET
+C 0xc2d7 por 64
+C 0xc2e5 una interrupcion
+C 0xc2e6 CHSNS
+C 0xc2e9 hay una tecla
+C 0xc2f0 se acabo el tiempo
+C 0xc308 la guarda
+C 0xc30e se guarda la de ahora
+C 0xc312 16 bytes
+C 0xc322 y trae la otra
+C 0xc32a los colores de la nueva
+C 0xc36a mas arriba que la ventana?
+C 0xc375 mas abajo?
+C 0xc379 a la izquierda?
+C 0xc385 a la derecha?
+C 0xc388 fuera: en la esquina
+C 0xc3a2 24 filas
+C 0xc3b4 42 columnas
+C 0xc3c8 de la 128 en adelante, un trozo
+C 0xc3d8 busca su principio
+C 0xc3e1 la ultima letra lleva el bit 7
+C 0xc3f2 un salto
+C 0xc3f6 un mando
+C 0xc3fa las letras de arriba
+C 0xc408 un espacio: la palabra esta entera
+C 0xc414 cuarenta letras, sin espacios
+C 0xc421 la aniade
+C 0xc42c recien saltada, los espacios no cuentan
+C 0xc454 0x0F: la letra de siempre
+C 0xc45e 0x0E: la otra
+C 0xc46d 0x0B: limpia la ventana
+C 0xc476 0x0C: espera una tecla
+C 0xc48c otra pantalla de lineas
+C 0xc4a3 con la letra normal
+C 0xc4c4 con tiempo
+C 0xc4c9 sin el
+C 0xc4f6 un espacio al final no pasa a la otra linea
+C 0xc51f lo que queda de linea
+C 0xc524 cabe justo?
+C 0xc528 no cabe: a la linea siguiente
+C 0xc53e letra a letra
+C 0xc59f a la linea de arriba
+C 0xc5d2 una linea mas
+C 0xc5da la ultima: sube todo
+C 0xc5ec se ha acabado la linea?
+C 0xc5fd seis puntos por letra: cuatro letras, tres casillas
+C 0xc60c por ocho
+C 0xc614 lee de la VRAM las dos casillas
+C 0xc617 dos casillas, dieciseis lineas
+C 0xc61c las lee
+C 0xc62c el cursor no borra
+C 0xc641 cambia el "call" de 0xC657
+C 0xc648 la letra, por ocho
+C 0xc653 ocho lineas
+C 0xc65a el hueco de la letra
+C 0xc65c y la letra
+C 0xc65f la casilla de al lado
+C 0xc678 y las escribe
+C 0xc681 las escribe
+C 0xc686 los colores
+C 0xc6e7 fila a fila
+C 0xc6eb por ocho
+C 0xc6f4 la de abajo
+C 0xc701 los puntos de la fila de abajo
+C 0xc70f y sus colores
+C 0xc722 y las escribe en la de arriba
+C 0xc75e a cero
+C 0xc75f a cero
+C 0xc763 los colores
+C 0xc76e y su color
+C 0xc785 por tres
+C 0xc79b las que tocan por los lados
+C 0xc7c4 por ocho
+C 0xc7e7 el puerto de mandos
+C 0xc7f0 una espera para el VDP
+C 0xc804 CHGCLR
+C 0xc80f con interrupciones
+C 0xc811 sin interrupciones
+C 0xc821 quince bytes
+C 0xc824 la cabecera, quince bytes
+C 0xc834 los datos
+C 0xc83f TAPOON
+C 0xc843 TAPOUT
+C 0xc84d un byte
+C 0xc851 suma lo grabado
+C 0xc852 a la cinta
+C 0xc856 BREAKX
+C 0xc859 CTRL+STOP
+C 0xc862 quedan?
+C 0xc865 y la suma
+C 0xc868 TAPOOF
+C 0xc887 busca una cabecera
+C 0xc8ad detras de la ficha, el nombre
+C 0xc8b4 es la que se pide?
+C 0xc8b7 es otro
+C 0xc8cb lo que pide la ficha, o lo que diga la cinta
+C 0xc8f5 los datos
+C 0xc901 TAPION
+C 0xc907 TAPIN
+C 0xc90f la clase de bloque: cabecera o datos
+C 0xc928 a su sitio
+C 0xc93c la suma
+C 0xc946 no cuadra
+C 0xc981 tiene dibujo?
+C 0xc991 borde nuevo?
+C 0xc9cd la fila
+C 0xc9d2 la columna
+C 0xc9d8 las filas
+C 0xc9dd las columnas
+C 0xca01 dos bytes por dibujo
+C 0xca11 sin signos cambiados
+C 0xca39 los tres bits de abajo
+C 0xca3b por dos
+C 0xca44 por donde va
+C 0xca4b y salta
+C 0xca71 sin moverse?
+C 0xca89 hacia la derecha
+C 0xca91 hacia la izquierda
+C 0xcab5 los bits 0 y 2
+C 0xcabf 0x12: un bloque de color
+C 0xcac7 con trama?
+C 0xcae9 por ocho
+C 0xcafa la segunda, o nada
+C 0xcb0b por ocho
+C 0xcb2d lee el color
+C 0xcb40 y lo escribe
+C 0xcb59 mas de diez, uno dentro de otro: error
+C 0xcb74 uno mas abierto
+C 0xcb86 la escala
+C 0xcb8e los signos se combinan
+C 0xcb93 los signos
+C 0xcba7 y sigue por el
+C 0xcbc6 la columna, por ocho
+C 0xcbca por ocho
+C 0xcbe5 los puntos que hay
+C 0xcbfc y los de la letra
+C 0xcc26 el color de las ocho lineas
+C 0xcc40 el bit 4: brillante o no
+C 0xcc64 solo los bits de B
+C 0xcc6e es el ultimo?
+C 0xcc70 vuelve al que lo llamo
+C 0xcc7f uno menos
+C 0xcc95 hacia la izquierda
+C 0xcc99 o hacia la derecha
+C 0xcca5 176 lineas: da la vuelta
+C 0xccbc de tamanio natural
+C 0xccf8 guarda la pila: la usa para apuntar los puntos que faltan
+C 0xcd09 el dibujo de la trama
+C 0xcd0a junta trama y puntos
+C 0xcd1d 176 lineas
+C 0xcd1f una marca por linea: 0, vacia
+C 0xcd32 esta ya pintado?
+C 0xcd66 fuera por abajo
+C 0xcd99 un byte vacio entero?
+C 0xcda8 un punto
+C 0xcdbb lo pinta
+C 0xcdf4 un hueco nuevo: lo apunta en la pila
+C 0xce35 el byte entero
+C 0xce63 fuera?
+C 0xce6d repone los registros
+C 0xce89 que lado es mas largo?
+C 0xcea4 un paso en los dos sentidos
+C 0xcebb el punto
+C 0xcec6 error 103: se sale
+C 0xced9 un cero en el bit del punto
+C 0xcee6 quitar, poner o cambiar
+C 0xcef2 el punto
+C 0xcef4 los colores, 0x2000 mas alla
+C 0xcf07 y su color
+C 0xcf0c 175 menos la altura: el cero, abajo
+C 0xcf0f fuera de la pantalla
+C 0xcf13 la linea de la casilla
+C 0xcf31 las ranuras, con toda la RAM
+C 0xcf34 la palabra vacia
+C 0xcf3e las marcas
+C 0xcf50 trae trozos repetidos?
+C 0xb00e quita lo que haya en la pila y se vuelve con el error D
+C 0xb012 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb01b guarda donde estaba el error
+C 0xb026 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb02a las letras pendientes
+C 0xb032 la ventana A
+C 0xb035 borra la ventana entera
+C 0xb038 escribe "BREAK", "I/O Error" o "Game Error"
+C 0xb03e espera una tecla
+C 0xb041 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb045 vacia la palabra pendiente
+C 0xb048 la linea que escribe el jugador
+C 0xb04d guarda donde esta el cursor en la linea
+C 0xb054 a donde volver si hay un error; 0, al principio
+C 0xb05d escribe un salto de linea
+C 0xb060 el error
+C 0xb066 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb07f el texto de HL
+C 0xb083 el numero E
+C 0xb086 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb08a el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb08f el texto de HL
+C 0xb0af la pila al arrancar
+C 0xb0bb el fondo y la tinta
+C 0xb0c4 la tinta
+C 0xb0d1 pone toda la RAM
+C 0xb0d9 las fichas de las ventanas
+C 0xb0df copia 16 bytes
+C 0xb0e4 guarda la ventana puesta
+C 0xb0e7 la ficha de la ventana puesta
+C 0xb0ea las fichas de las ventanas
+C 0xb0f0 copia 16 bytes
+C 0xb0f2 los colores de la ventana
+C 0xb0f8 guarda el color y su mascara
+C 0xb0fc borra la ventana y lleva el cursor arriba
+C 0xb0ff las marcas
+C 0xb11e donde empieza cada objeto
+C 0xb121 donde esta cada objeto
+C 0xb12b la orden DESC
+C 0xb13b la marca 2, cuenta atras
+C 0xb141 el dibujo y la descripcion
+C 0xb143 la marca 3, cuenta atras a oscuras
+C 0xb148 la marca 3, cuenta atras a oscuras
+C 0xb14e la 38: la localidad
+C 0xb151 el dibujo y la descripcion
+C 0xb155 el dibujo y la descripcion
+C 0xb157 la 38: la localidad
+C 0xb15a prepara la ventana del dibujo E
+C 0xb15f la ventana A
+C 0xb162 borra la ventana, si la marca 29 lo pide
+C 0xb167 el mensaje del sistema L
+C 0xb170 la marca 4, cuenta atras a oscuras sin luz
+C 0xb175 la 38: la localidad
+C 0xb178 el dibujo de la localidad E, si lo tiene
+C 0xb17b las localidades
+C 0xb17e la localidad
+C 0xb18d la ventana A
+C 0xb190 borra la ventana, si la marca 29 lo pide
+C 0xb194 el texto de HL
+C 0xb199 ejecuta el proceso A desde el principio
+C 0xb19e ejecuta el proceso A desde el principio
+C 0xb1a2 la marca 5, cuenta atras
+C 0xb1a7 la marca 5, cuenta atras
+C 0xb1aa la marca 6, cuenta atras
+C 0xb1af la marca 6, cuenta atras
+C 0xb1b2 la marca 7, cuenta atras
+C 0xb1b7 la marca 7, cuenta atras
+C 0xb1ba la marca 8, cuenta atras
+C 0xb1bf la marca 8, cuenta atras
+C 0xb1c2 la marca 0: a oscuras
+C 0xb1c5 pide la orden al jugador, o sigue con la que quedaba
+C 0xb1cc la marca 9, cuenta atras a oscuras
+C 0xb1d2 pide la orden al jugador, o sigue con la que quedaba
+C 0xb1d4 donde esta cada objeto
+C 0xb1d7 la 38: la localidad
+C 0xb1da pide la orden al jugador, o sigue con la que quedaba
+C 0xb1de pide la orden al jugador, o sigue con la que quedaba
+C 0xb1e0 la marca 10, cuenta atras a oscuras sin luz
+C 0xb1e3 saca de la frase el verbo, los nombres, los adjetivos y lo demas
+C 0xb1f2 el mensaje del sistema L
+C 0xb1fb guarda los turnos
+C 0xb1ff el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb203 ejecuta el proceso A desde el principio
+C 0xb20d la localidad
+C 0xb210 C, la hay
+C 0xb213 "No puedes ir" o "No puedes hacer eso", mensajes 7 y 8
+C 0xb215 guarda la localidad
+C 0xb218 la orden DESC
+C 0xb225 el mensaje del sistema L
+C 0xb228 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb22c el proceso 2, las cuentas atras y a pedir una orden
+C 0xb24c el objeto siguiente de los que hay en ese sitio
+C 0xb24f cuantos procesos hay abiertos
+C 0xb255 guarda el proceso de ahora
+C 0xb25b ejecuta la orden de
+C 0xb263 la marca 33: el verbo
+C 0xb275 la fila siguiente del proceso
+C 0xb2b5 la 38: la localidad
+C 0xb2ba no se cumple
+C 0xb2bc la 38: la localidad
+C 0xb2c1 no se cumple
+C 0xb2c3 la 38: la localidad
+C 0xb2c9 la fila siguiente del proceso
+C 0xb2cc la 38: la localidad
+C 0xb2d6 la 38: la localidad
+C 0xb2e2 la 38: la localidad
+C 0xb31d ejecuta la orden de
+C 0xb327 la marca del segundo parametro
+C 0xb32f no se cumple
+C 0xb333 la marca del segundo parametro
+C 0xb33d no se cumple
+C 0xb342 no se cumple
+C 0xb344 no se cumple
+C 0xb348 la 35: su adjetivo
+C 0xb34d no se cumple
+C 0xb350 la 36: el adverbio
+C 0xb355 la 43: la preposicion
+C 0xb35a la 44: el segundo nombre
+C 0xb35f la 45: su adjetivo
+C 0xb364 sin el
+C 0xb367 la pila del proceso
+C 0xb36c la orden DESC
+C 0xb379 el mensaje del sistema L
+C 0xb381 sin el
+C 0xb384 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb388 el mensaje del sistema L
+C 0xb38c el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb390 vuelve al que lo llamo, o a DOALL
+C 0xb39c sin el
+C 0xb3a1 el mensaje del sistema L
+C 0xb3a4 los turnos
+C 0xb3a8 el numero DE
+C 0xb3ad el mensaje del sistema L
+C 0xb3ba el mensaje del sistema L
+C 0xb3bf el mensaje del sistema L
+C 0xb3c2 sin el
+C 0xb3c7 el mensaje del sistema L
+C 0xb3ca la puntuacion
+C 0xb3ce el numero E
+C 0xb3d5 borra la ventana y lleva el cursor arriba
+C 0xb3d8 sin el
+C 0xb3db cuantos objetos se llevan
+C 0xb3df donde esta cada objeto
+C 0xb3f4 la localidad
+C 0xb404 apunta en las marcas 51 a 57 el objeto y lo que se sabe de el
+C 0xb422 la fuerza
+C 0xb426 mira si cabe
+C 0xb434 cuantos objetos caben
+C 0xb444 con un parametro
+C 0xb44f el mensaje del sistema L, y se acaba
+C 0xb452 busca el objeto entre lo que llevas
+C 0xb458 apunta en las marcas 51 a 57 el objeto y lo que se sabe de el
+C 0xb48c el mensaje del sistema L, y se acaba
+C 0xb48f apunta en las marcas 51 a 57 el objeto y lo que se sabe de el
+C 0xb499 la 38: la localidad
+C 0xb4a4 C, el objeto se puede poner
+C 0xb4b3 busca el objeto que nombra la orden, por orden de sitios
+C 0xb4bc apunta en las marcas 51 a 57 el objeto y lo que se sabe de el
+C 0xb4c2 la 38: la localidad
+C 0xb4d8 cuantos objetos se llevan
+C 0xb4dd dice el mensaje L y sigue
+C 0xb4e3 DE interrupciones, o una tecla
+C 0xb4e6 con un parametro
+C 0xb4e8 la 49: como se cuenta
+C 0xb4ef no se cumple
+C 0xb4f2 guarda la localidad
+C 0xb4f5 con un parametro
+C 0xb4fb cuantos mensajes hay
+C 0xb501 los mensajes
+C 0xb504 escribe el texto A de la tabla HL
+C 0xb506 cuantos mensajes del sistema hay
+C 0xb50c los mensajes del sistema
+C 0xb51b con un parametro
+C 0xb51f quita lo que haya en la pila y se vuelve con el error D
+C 0xb522 apunta en las marcas 51 a 57 el objeto y lo que se sabe de el
+C 0xb52b con un parametro
+C 0xb52d cuantos objetos se llevan
+C 0xb530 con un parametro
+C 0xb532 apunta en las marcas 51 a 57 el objeto y lo que se sabe de el
+C 0xb540 apunta en las marcas 51 a 57 el objeto y lo que se sabe de el
+C 0xb548 donde esta cada objeto
+C 0xb554 con un parametro
+C 0xb55a el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb55e ejecuta la orden de
+C 0xb565 pone E en la marca A
+C 0xb569 pone E en la marca A
+C 0xb57f cuantas localidades hay
+C 0xb58e escribe un salto de linea
+C 0xb594 el numero E
+C 0xb59c un 255 quiere decir la localidad donde se esta
+C 0xb5a9 un 255 quiere decir la localidad donde se esta
+C 0xb5b0 no se cumple
+C 0xb5b9 un 255 quiere decir la localidad donde se esta
+C 0xb5c0 un 255 quiere decir la localidad donde se esta
+C 0xb5d0 quita lo que haya en la pila y se vuelve con el error D
+C 0xb5d7 apunta en las marcas 51 a 57 el objeto y lo que se sabe de el
+C 0xb5da donde esta el objeto A
+C 0xb5ed con un parametro
+C 0xb5f4 pone E en la marca A
+C 0xb5fe las marcas
+C 0xb607 la marca del segundo parametro
+C 0xb60d la marca del segundo parametro
+C 0xb613 la 38: la localidad
+C 0xb616 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb61a "Aqui hay
+C 0xb61d sin el
+C 0xb621 la orden EXTERN llama aqui
+C 0xb625 con un parametro
+C 0xb628 con un parametro
+C 0xb62b el color A de la tabla de los dibujos
+C 0xb638 el color A de la tabla de los dibujos
+C 0xb63e los colores de la ventana
+C 0xb643 guarda los colores de la ventana
+C 0xb646 guarda el color y su mascara
+C 0xb649 con un parametro
+C 0xb64e el borde, de color A
+C 0xb651 con un parametro
+C 0xb659 los colores
+C 0xb661 PARSE
+C 0xb668 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb66c no se cumple
+C 0xb66f un 255 quiere decir la localidad donde se esta
+C 0xb673 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb677 "Aqui hay
+C 0xb67a con un parametro
+C 0xb67e cuantos procesos hay
+C 0xb68c cuantos procesos hay abiertos
+C 0xb690 guarda cuantos procesos hay abiertos
+C 0xb6a1 guarda el proceso de ahora
+C 0xb6a4 la fila siguiente del proceso
+C 0xb6a9 quita lo que haya en la pila y se vuelve con el error D
+C 0xb6ad el proceso de ahora
+C 0xb6b0 donde empieza el proceso A
+C 0xb6b3 la fila siguiente del proceso
+C 0xb6b9 como escribe la ventana
+C 0xb6bf guarda como escribe la ventana
+C 0xb6c2 con un parametro
+C 0xb6c5 guarda el tiempo para escribir
+C 0xb6cf guarda que mensaje pide la orden
+C 0xb6d2 con un parametro
+C 0xb6e7 guarda la marca 29, los dibujos
+C 0xb6ea con un parametro
+C 0xb6ed guarda cuantos objetos caben
+C 0xb6f2 guarda la fuerza
+C 0xb6f5 con un parametro
+C 0xb6f8 guarda la ventana donde se escribe
+C 0xb703 como se cuenta el tiempo
+C 0xb709 guarda como se cuenta el tiempo
+C 0xb70c con un parametro
+C 0xb710 cuantos dibujos hay
+C 0xb71d escribe la palabra que estaba esperando
+C 0xb72c el dibujo E
+C 0xb730 guarda como escribe la ventana
+C 0xb734 con un parametro
+C 0xb738 escribe la palabra que estaba esperando
+C 0xb73b la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xb73f la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xb746 guarda el cursor guardado
+C 0xb74c escribe la palabra que estaba esperando
+C 0xb74f la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xb753 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xb757 el cursor guardado
+C 0xb75b lleva el cursor a la fila D y la columna E, si caen dentro
+C 0xb75f sin el
+C 0xb763 escribe la palabra que estaba esperando
+C 0xb766 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xb76a la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xb76f la primera fila
+C 0xb775 la primera columna
+C 0xb77b lleva el cursor a la fila D y la columna E, si caen dentro
+C 0xb77f con un parametro
+C 0xb783 la ventana A
+C 0xb787 con un parametro
+C 0xb78f guarda la primera fila
+C 0xb79a guarda la primera columna
+C 0xb7a0 guarda las filas de la ventana
+C 0xb7a6 guarda las columnas de la ventana
+C 0xb7a9 que la ventana no se salga de la pantalla
+C 0xb7ac lleva el cursor a la esquina de la ventana
+C 0xb7b0 con un parametro
+C 0xb7b3 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb7b7 sin el
+C 0xb7ba un 255 quiere decir la localidad donde se esta
+C 0xb7bd guarda el sitio del DOALL
+C 0xb7c0 el objeto de DOALL; 0, no hay
+C 0xb7ca el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb7d6 el objeto de DOALL; 0, no hay
+C 0xb7dd el objeto siguiente que se llame asi
+C 0xb7e2 guarda el primer nombre
+C 0xb7ef su adjetivo
+C 0xb7fd guarda el objeto de DOALL; 0, no hay
+C 0xb806 con un parametro
+C 0xb812 vuelve al que lo llamo, o a DOALL
+C 0xb81a lo que pesa el objeto L, con lo que lleve dentro
+C 0xb81f pone E en la marca A
+C 0xb823 en H, lo que pesan los objetos que llevas y los puestos
+C 0xb826 pone E en la marca A
+C 0xb82a un numero de 1 a 100 en H
+C 0xb830 pone E en la marca A
+C 0xb833 busca el objeto entre lo que llevas
+C 0xb83a apunta en las marcas 51 a 57 el objeto y lo que se sabe de el
+C 0xb85c escribe el mensaje L y el nombre del objeto A
+C 0xb85f dice el mensaje L y sigue
+C 0xb87c apunta en las marcas 51 a 57 el objeto y lo que se sabe de el
+C 0xb898 mira si se puede con el
+C 0xb89d la 38: la localidad
+C 0xb8a5 escribe el mensaje L y el nombre del objeto A
+C 0xb8a8 el mensaje del sistema L, y se acaba
+C 0xb8ac el mensaje del sistema L
+C 0xb8b0 bit 0, hay RAMSAVE; 1, ya hay cifras; 2, texto comprimido; 4, con articulo; 5, en minusculas
+C 0xb8b4 bit 0, hay RAMSAVE; 1, ya hay cifras; 2, texto comprimido; 4, con articulo; 5, en minusculas
+C 0xb8b8 escribe el nombre del objeto A cambiando "un" por "el"
+C 0xb8c1 busca el objeto que nombra la orden, por orden de sitios
+C 0xb8c5 sin el
+C 0xb8c8 donde esta cada objeto
+C 0xb8cb donde empieza cada objeto
+C 0xb8cf la 38: la localidad
+C 0xb8d2 guarda la localidad
+C 0xb8dc cuantos objetos hay
+C 0xb8f5 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb8fa vuelve al que lo llamo, o a DOALL
+C 0xb900 cuantas localidades hay
+C 0xb904 C, la hay
+C 0xb90d con un parametro
+C 0xb912 pide una linea al jugador, con el mensaje L
+C 0xb918 el mensaje del sistema L
+C 0xb922 el mensaje del sistema L
+C 0xb925 escribe la palabra que estaba esperando
+C 0xb928 pone la BIOS
+C 0xb92d espera una interrupcion
+C 0xb934 la partida guardada en la memoria
+C 0xb93c las marcas
+C 0xb944 bit 0, hay RAMSAVE; 1, ya hay cifras; 2, texto comprimido; 4, con articulo; 5, en minusculas
+C 0xb94a el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb94e no se cumple
+C 0xb953 la partida guardada en la memoria
+C 0xb956 las marcas
+C 0xb95f los objetos de esa partida
+C 0xb962 donde esta cada objeto
+C 0xb968 copia 256 bytes
+C 0xb96b sin el
+C 0xb96f a donde volver si hay un error; 0, al principio
+C 0xb976 guarda a donde volver si hay un error; 0, al principio
+C 0xb979 pide el nombre del fichero y lo apunta en su ficha
+C 0xb97c bit 6, sin (mas...); 7, dibujo pedido
+C 0xb982 el mensaje del sistema L
+C 0xb985 espera una tecla
+C 0xb988 bit 6, sin (mas...); 7, dibujo pedido
+C 0xb98c graba la partida en la cinta
+C 0xb990 guarda a donde volver si hay un error; 0, al principio
+C 0xb994 sin el
+C 0xb998 pide el nombre del fichero y lo apunta en su ficha
+C 0xb99b carga la partida de la cinta
+C 0xb99e el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xb9a3 sin el
+C 0xb9a8 pide una linea al jugador, con el mensaje L
+C 0xbaba la palabra vacia
+C 0xbabf donde esta cada objeto
+C 0xbaeb el peso y las clases del objeto E
+C 0xbb03 la palabra vacia
+C 0xbb0b donde esta cada objeto
+C 0xbb2b la localidad
+C 0xbb30 la 51: el ultimo objeto
+C 0xbb33 el peso y las clases del objeto E
+C 0xbb3d el peso de cada objeto
+C 0xbb46 donde esta cada objeto
+C 0xbb4f busca el objeto que nombra la orden, por orden de sitios
+C 0xbb58 la 38: la localidad
+C 0xbb5b guarda el ultimo objeto
+C 0xbb5e el primer nombre
+C 0xbb66 la 51: el ultimo objeto
+C 0xbb69 busca el objeto en el sitio B
+C 0xbb6f busca el objeto en el sitio B
+C 0xbb75 busca el objeto en el sitio B
+C 0xbb7c busca el objeto en el sitio B
+C 0xbb83 apunta en las marcas 51 a 57 el objeto y lo que se sabe de el
+C 0xbb8b apunta en las marcas 51 a 57 el objeto y lo que se sabe de el
+C 0xbb93 mira que el adjetivo coincida
+C 0xbb9b la 34: el primer nombre
+C 0xbb9f su adjetivo
+C 0xbbae guarda donde esta el objeto
+C 0xbbb1 guarda si guarda cosas y si se puede poner
+C 0xbbb5 guarda el ultimo objeto
+C 0xbbbc cuantos objetos hay
+C 0xbbc2 el peso y las clases del objeto E
+C 0xbbc6 la 57: 128, se puede poner
+C 0xbbcb la 56: 128, guarda cosas
+C 0xbbd2 guarda donde esta el objeto
+C 0xbbd9 la 55: lo que pesa
+C 0xbbe6 quita lo que haya en la pila y se vuelve con el error D
+C 0xbbea donde esta cada objeto
+C 0xbbf0 cuantos objetos hay
+C 0xbc03 el nombre de cada objeto
+C 0xbc16 la 53: como se listan los objetos
+C 0xbc1a bit 0, hay RAMSAVE; 1, ya hay cifras; 2, texto comprimido; 4, con articulo; 5, en minusculas
+C 0xbc1e bit 0, hay RAMSAVE; 1, ya hay cifras; 2, texto comprimido; 4, con articulo; 5, en minusculas
+C 0xbc22 donde esta cada objeto
+C 0xbc3a la 53: como se listan los objetos
+C 0xbc3e el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xbc46 el mensaje del sistema L
+C 0xbc49 la 53: como se listan los objetos
+C 0xbc56 un objeto de la lista, con su coma si toca
+C 0xbc5c la 53: como se listan los objetos
+C 0xbc6e el mensaje del sistema L
+C 0xbc72 escribe el nombre del objeto A cambiando "un" por "el"
+C 0xbc77 la 53: como se listan los objetos
+C 0xbc7d la 53: como se listan los objetos
+C 0xbc88 el mensaje del sistema L
+C 0xbc8d un objeto de la lista, con su coma si toca
+C 0xbc95 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xbc9c el mensaje del sistema L
+C 0xbc9f las conexiones
+C 0xbcb9 donde empieza lo que va entre comillas
+C 0xbcc3 pone a 255 las marcas de la frase
+C 0xbcc5 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xbccb por donde va la frase
+C 0xbcd8 guarda por donde va la frase
+C 0xbcdf guarda donde empieza lo que va entre comillas
+C 0xbce3 la frase: bit 0, a otro personaje; 1, hay verbo; 2 y 3, los dos nombres; 4, solo una linea; 5, adverbio
+C 0xbcec guarda el verbo
+C 0xbcef guarda el adverbio
+C 0xbcfa guarda su adjetivo
+C 0xbd03 salta los espacios
+C 0xbd13 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xbd19 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xbd1f el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xbd26 las cinco primeras letras, en el vocabulario
+C 0xbd2d C, es una letra
+C 0xbd36 la frase: bit 0, a otro personaje; 1, hay verbo; 2 y 3, los dos nombres; 4, solo una linea; 5, adverbio
+C 0xbd45 guarda donde empieza lo que va entre comillas
+C 0xbd52 salta los espacios
+C 0xbd57 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xbd5b la frase: bit 0, a otro personaje; 1, hay verbo; 2 y 3, los dos nombres; 4, solo una linea; 5, adverbio
+C 0xbd61 guarda por donde va la frase
+C 0xbd66 guarda donde empieza lo que va entre comillas
+C 0xbd6e el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xbd72 la frase: bit 0, a otro personaje; 1, hay verbo; 2 y 3, los dos nombres; 4, solo una linea; 5, adverbio
+C 0xbd78 el primer nombre
+C 0xbd82 guarda el verbo
+C 0xbd87 la frase: bit 0, a otro personaje; 1, hay verbo; 2 y 3, los dos nombres; 4, solo una linea; 5, adverbio
+C 0xbd8f guarda el adverbio
+C 0xbd92 el segundo nombre
+C 0xbdb5 la frase: bit 0, a otro personaje; 1, hay verbo; 2 y 3, los dos nombres; 4, solo una linea; 5, adverbio
+C 0xbdbc la marca 33: el verbo
+C 0xbdbf la frase: bit 0, a otro personaje; 1, hay verbo; 2 y 3, los dos nombres; 4, solo una linea; 5, adverbio
+C 0xbdc4 donde acaba la palabra
+C 0xbde7 la frase: bit 0, a otro personaje; 1, hay verbo; 2 y 3, los dos nombres; 4, solo una linea; 5, adverbio
+C 0xbdee la 36: el adverbio
+C 0xbdf1 la frase: bit 0, a otro personaje; 1, hay verbo; 2 y 3, los dos nombres; 4, solo una linea; 5, adverbio
+C 0xbe04 la 43: la preposicion
+C 0xbe0b el estado de la frase
+C 0xbe22 su adjetivo
+C 0xbe25 guarda su adjetivo
+C 0xbe3d la 35: su adjetivo
+C 0xbe4e el pronombre
+C 0xbe56 su adjetivo
+C 0xbe59 guarda su adjetivo
+C 0xbe70 la 45: su adjetivo
+C 0xbe8d C, es una letra
+C 0xbe94 guarda donde acaba la palabra
+C 0xbe97 salta los espacios
+C 0xbe9f las cinco letras de la palabra
+C 0xbea2 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xbeb1 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xbeba el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xbed0 NC, es una cifra
+C 0xbef1 el nombre del objeto L
+C 0xbef9 bit 0, hay RAMSAVE; 1, ya hay cifras; 2, texto comprimido; 4, con articulo; 5, en minusculas
+C 0xbf0e la letra siguiente del nombre
+C 0xbf16 escribe la letra, en mayuscula si toca
+C 0xbf1b la letra A
+C 0xbf20 bit 0, hay RAMSAVE; 1, ya hay cifras; 2, texto comprimido; 4, con articulo; 5, en minusculas
+C 0xbf28 la letra A
+C 0xbf2e escribe la letra, en mayuscula si toca
+C 0xbf33 la letra A
+C 0xbf36 la letra siguiente del nombre
+C 0xbf4d los procesos
+C 0xbf51 la direccion L de la tabla DE
+C 0xbf55 los nombres de los objetos
+C 0xbf59 la direccion L de la tabla DE
+C 0xbf5c los mensajes del sistema
+C 0xbf83 guarda la semilla del azar
+C 0xbf91 bit 0, hay RAMSAVE; 1, ya hay cifras; 2, texto comprimido; 4, con articulo; 5, en minusculas
+C 0xbf99 una cifra
+C 0xbf9f una cifra
+C 0xbfa5 una cifra
+C 0xbfab una cifra
+C 0xbfb1 la letra A
+C 0xbfc7 bit 0, hay RAMSAVE; 1, ya hay cifras; 2, texto comprimido; 4, con articulo; 5, en minusculas
+C 0xbfcd la letra A
+C 0xbfd5 el mensaje del sistema L
+C 0xbfd8 el texto de HL
+C 0xbfda el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xbfe4 bit 0, hay RAMSAVE; 1, ya hay cifras; 2, texto comprimido; 4, con articulo; 5, en minusculas
+C 0xbff1 bit 0, hay RAMSAVE; 1, ya hay cifras; 2, texto comprimido; 4, con articulo; 5, en minusculas
+C 0xbff5 bit 0, hay RAMSAVE; 1, ya hay cifras; 2, texto comprimido; 4, con articulo; 5, en minusculas
+C 0xbff9 el ultimo objeto
+C 0xbffc escribe el nombre del objeto A cambiando "un" por "el"
+C 0xc001 la letra A
+C 0xc007 el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xc00c el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xc010 escribe un salto de linea
+C 0xc013 la frase: bit 0, a otro personaje; 1, hay verbo; 2 y 3, los dos nombres; 4, solo una linea; 5, adverbio
+C 0xc017 que mensaje pide la orden
+C 0xc01e cuantos mensajes del sistema hay
+C 0xc026 un numero de 1 a 100 en H
+C 0xc03d el estado: bit 0, numero de error; 1, listar un sitio; 2, sigue la misma linea; 4, se ha hecho algo; 5, palabra distinta; 6, salto detras
+C 0xc041 la frase: bit 0, a otro personaje; 1, hay verbo; 2 y 3, los dos nombres; 4, solo una linea; 5, adverbio
+C 0xc045 las letras que caben en la linea
+C 0xc04a la ventana puesta
+C 0xc050 la ventana donde se escribe
+C 0xc059 el mensaje del sistema L
+C 0xc05c escribe la palabra que estaba esperando
+C 0xc05f la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc063 bit 0, hay RAMSAVE; 1, ya hay cifras; 2, texto comprimido; 4, con articulo; 5, en minusculas
+C 0xc069 guarda las lineas que quedan para el (mas...)
+C 0xc06e el mensaje del sistema L
+C 0xc071 las letras que caben en lo que queda de ventana
+C 0xc074 enseniar el cursor
+C 0xc077 la columna del cursor
+C 0xc07a guarda la columna donde empieza la linea
+C 0xc07d la frase: bit 0, a otro personaje; 1, hay verbo; 2 y 3, los dos nombres; 4, solo una linea; 5, adverbio
+C 0xc083 como se cuenta el tiempo
+C 0xc08f la linea que escribe el jugador
+C 0xc092 escribe lo que queda de linea desde HL
+C 0xc095 lleva el cursor a su sitio
+C 0xc09e la linea que escribe el jugador
+C 0xc0a4 guarda donde esta el cursor en la linea
+C 0xc0a9 la 49: como se cuenta
+C 0xc0af la frase: bit 0, a otro personaje; 1, hay verbo; 2 y 3, los dos nombres; 4, solo una linea; 5, adverbio
+C 0xc0b5 el tiempo para escribir
+C 0xc0c0 donde esta el cursor en la linea
+C 0xc0c3 escribe lo que queda de linea desde HL
+C 0xc0c6 las lineas que ocupa lo escrito
+C 0xc0c9 como se cuenta el tiempo
+C 0xc0d1 espera una tecla
+C 0xc0e7 cuantas letras lleva
+C 0xc0fb mete la letra E donde esta el cursor
+C 0xc115 cuantas letras lleva
+C 0xc132 donde esta el cursor en la linea
+C 0xc14e donde esta el cursor en la linea
+C 0xc153 guarda donde esta el cursor en la linea
+C 0xc157 escribe lo que queda de linea desde HL
+C 0xc15a lleva el cursor a su sitio
+C 0xc160 donde esta el cursor en la linea
+C 0xc163 escribe lo que queda de linea desde HL
+C 0xc166 las lineas que ocupa lo escrito
+C 0xc169 escribe un salto de linea
+C 0xc16c como se cuenta el tiempo
+C 0xc172 guarda como se cuenta el tiempo
+C 0xc176 esconder el cursor
+C 0xc179 la 49: como se cuenta
+C 0xc17d borra la ventana y lleva el cursor arriba
+C 0xc180 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc184 la ventana de antes
+C 0xc187 la ventana A
+C 0xc18e la 49: como se cuenta
+C 0xc194 el mensaje del sistema L
+C 0xc197 la linea que escribe el jugador
+C 0xc1a0 la 49: como se cuenta
+C 0xc1a4 la letra A
+C 0xc1c2 la 49: como se cuenta
+C 0xc1c6 escribe un salto de linea
+C 0xc1ca las letras que caben en la linea
+C 0xc1ce la linea que escribe el jugador
+C 0xc1d2 donde esta el cursor en la linea
+C 0xc1d6 la linea que escribe el jugador
+C 0xc1e5 pinta la letra A, o hace el salto o el borrado
+C 0xc1eb donde esta el cursor en la linea
+C 0xc1f7 pinta la letra A, o hace el salto o el borrado
+C 0xc1fc donde esta el cursor en la linea
+C 0xc200 la linea que escribe el jugador
+C 0xc21c pinta la letra A, o hace el salto o el borrado
+C 0xc21f cuantas letras lleva
+C 0xc223 donde esta el cursor en la linea
+C 0xc227 guarda donde esta el cursor en la linea
+C 0xc22a escribe lo que queda de linea desde HL
+C 0xc230 pinta la letra A, o hace el salto o el borrado
+C 0xc235 lleva el cursor a su sitio
+C 0xc23b esconder el cursor
+C 0xc244 pinta la letra A, o hace el salto o el borrado
+C 0xc24a donde esta el cursor en la linea
+C 0xc252 esconder el cursor
+C 0xc258 pinta la letra A, o hace el salto o el borrado
+C 0xc25d enseniar el cursor
+C 0xc260 la linea que escribe el jugador
+C 0xc266 la columna donde empieza la linea
+C 0xc26a la primera columna
+C 0xc26d las filas
+C 0xc270 las columnas
+C 0xc278 las filas
+C 0xc27c guarda las lineas que quedan para el (mas...)
+C 0xc280 las columnas de la ventana
+C 0xc288 las columnas de la ventana
+C 0xc290 la primera columna
+C 0xc294 la primera columna
+C 0xc29b las letras que caben en la linea
+C 0xc2a4 las letras que caben en la linea
+C 0xc2a8 escribe la palabra que estaba esperando
+C 0xc2ad el mensaje del sistema L
+C 0xc2b0 escribe la palabra que estaba esperando
+C 0xc2b3 las filas de la ventana
+C 0xc2b7 guarda las lineas que quedan para el (mas...)
+C 0xc2ba la 49: como se cuenta
+C 0xc2be espera una tecla
+C 0xc2c0 el tiempo para escribir
+C 0xc2c7 pone la BIOS
+C 0xc2d2 la 48: el tiempo para escribir
+C 0xc2e2 pone la BIOS
+C 0xc2eb espera una interrupcion
+C 0xc2fa pone toda la RAM
+C 0xc300 la ventana que esta puesta
+C 0xc305 escribe la palabra que estaba esperando
+C 0xc30b donde se guarda la ventana A
+C 0xc30f la ficha de la ventana puesta
+C 0xc315 copia 16 bytes
+C 0xc319 guarda la ventana puesta
+C 0xc31c donde se guarda la ventana A
+C 0xc31f la ficha de la ventana puesta
+C 0xc325 copia 16 bytes
+C 0xc327 los colores de la ventana
+C 0xc33b la marca 29: que se hace con los dibujos
+C 0xc343 vacia la palabra pendiente
+C 0xc346 lleva el cursor a la esquina de la ventana
+C 0xc349 borra la ventana entera
+C 0xc350 la primera fila
+C 0xc353 guarda la fila del cursor
+C 0xc356 la fila A, como direccion de la VRAM
+C 0xc359 guarda la fila de la VRAM
+C 0xc35c la primera columna
+C 0xc35f guarda la columna del cursor
+C 0xc362 las filas de la ventana
+C 0xc365 guarda las lineas que quedan para el (mas...)
+C 0xc36f la primera fila
+C 0xc372 las filas
+C 0xc37e la primera columna
+C 0xc381 las columnas
+C 0xc38b la primera fila
+C 0xc38e la columna
+C 0xc392 guarda la fila del cursor
+C 0xc395 la fila A, como direccion de la VRAM
+C 0xc398 guarda la fila de la VRAM
+C 0xc39c la primera fila
+C 0xc39f las filas
+C 0xc3a8 la primera fila
+C 0xc3ab guarda las filas de la ventana
+C 0xc3ae la primera columna
+C 0xc3b1 las columnas
+C 0xc3b9 la primera columna
+C 0xc3bc guarda las columnas de la ventana
+C 0xc3c4 las marcas
+C 0xc3cc bit 0, hay RAMSAVE; 1, ya hay cifras; 2, texto comprimido; 4, con articulo; 5, en minusculas
+C 0xc3d3 los trozos de texto repetidos
+C 0xc3e7 junta las letras hasta tener la palabra, para no partirla
+C 0xc402 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc411 cuantas letras hay pendientes
+C 0xc416 escribe la palabra que estaba esperando
+C 0xc41a la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc41e donde va la letra siguiente
+C 0xc423 guarda donde va la letra siguiente
+C 0xc426 cuantas letras hay pendientes
+C 0xc433 escribe la palabra que estaba esperando
+C 0xc437 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc43b escribe la letra y mira si se ha llenado la linea
+C 0xc440 escribe la palabra que estaba esperando
+C 0xc443 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc447 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc44b baja de linea y cuenta las que van
+C 0xc458 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc462 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc469 escribe la palabra que estaba esperando
+C 0xc471 borra la ventana y lleva el cursor arriba
+C 0xc47a las filas de la ventana
+C 0xc484 pinta la letra A, o hace el salto o el borrado
+C 0xc487 las lineas que quedan para el (mas...)
+C 0xc490 bit 6, sin (mas...); 7, dibujo pedido
+C 0xc495 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc49c el mensaje del sistema L
+C 0xc49f como escribe la ventana
+C 0xc4a5 guarda como escribe la ventana
+C 0xc4af la letra A
+C 0xc4b5 guarda como escribe la ventana
+C 0xc4b8 la 49: como se cuenta
+C 0xc4be el tiempo para escribir
+C 0xc4cc la columna del cursor
+C 0xc4cf la primera columna
+C 0xc4d5 pinta la letra A, o hace el salto o el borrado
+C 0xc4da pinta la letra A, o hace el salto o el borrado
+C 0xc4df pinta la letra A, o hace el salto o el borrado
+C 0xc4e6 pinta la letra A, o hace el salto o el borrado
+C 0xc4ea la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc4ee la columna del cursor
+C 0xc4f1 la primera columna
+C 0xc4fa la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc500 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc504 "
+C 0xc507 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc50c la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc511 cuantas letras hay pendientes
+C 0xc516 la primera columna
+C 0xc519 las columnas
+C 0xc51c la columna del cursor
+C 0xc520 cuantas letras hay pendientes
+C 0xc52b la primera columna
+C 0xc52e baja de linea y cuenta las que van
+C 0xc533 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc537 las letras pendientes
+C 0xc53b la palabra pendiente
+C 0xc541 escribe la letra y mira si se ha llenado la linea
+C 0xc54b la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc54f la palabra pendiente
+C 0xc552 guarda donde va la letra siguiente
+C 0xc556 guarda cuantas letras hay pendientes
+C 0xc55e quita el cursor, si estaba
+C 0xc564 una letra hacia atras
+C 0xc569 al principio de la linea siguiente
+C 0xc56d letras de seis puntos
+C 0xc570 quita el cursor, si estaba
+C 0xc577 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc57c la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc582 letras de seis puntos
+C 0xc585 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc589 la columna del cursor
+C 0xc58c la primera columna
+C 0xc595 la primera fila
+C 0xc598 la fila del cursor
+C 0xc5a2 la fila A, como direccion de la VRAM
+C 0xc5a5 guarda la fila de la VRAM
+C 0xc5a8 la primera columna
+C 0xc5ab las columnas
+C 0xc5af guarda la columna del cursor
+C 0xc5b4 la primera columna
+C 0xc5b7 las columnas
+C 0xc5ba la columna
+C 0xc5c1 letras de seis puntos
+C 0xc5c6 la fila del cursor
+C 0xc5c9 la primera fila
+C 0xc5cc las filas
+C 0xc5d4 la fila A, como direccion de la VRAM
+C 0xc5d7 guarda la fila de la VRAM
+C 0xc5dd la primera columna
+C 0xc5e0 guarda la columna del cursor
+C 0xc5e6 la primera columna
+C 0xc5e9 las columnas
+C 0xc5f2 al principio de la linea siguiente
+C 0xc5f5 la columna del cursor
+C 0xc5f8 la columna A, en casillas
+C 0xc60e la fila de la VRAM
+C 0xc619 las dos casillas de la letra
+C 0xc644 la letra
+C 0xc650 las dos casillas de la letra
+C 0xc67b las dos casillas de la letra
+C 0xc688 prepara la VRAM para escribir en HL
+C 0xc68b el color y su mascara
+C 0xc690 a la VRAM
+C 0xc694 la columna del cursor
+C 0xc6c2 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc6c8 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc6cc pinta un "_" en el sitio de la letra
+C 0xc6d2 quita el cursor, si estaba
+C 0xc6d5 la ventana: bit 0, letra alta; 1, sin (mas...); 3, cursor; 4, encima; 5, recien saltada; 6, palabras enteras; 7, linea llena
+C 0xc6db cuantas casillas ocupa la ventana a lo ancho
+C 0xc6de las filas de la ventana
+C 0xc6e1 la primera fila
+C 0xc6e8 las casillas de ancho
+C 0xc6f5 la direccion donde empieza la fila en la ventana
+C 0xc6f8 prepara la VRAM para leer de HL
+C 0xc6fe sitio de paso
+C 0xc709 prepara la VRAM para leer de HL
+C 0xc716 la direccion donde empieza la fila en la ventana
+C 0xc719 prepara la VRAM para escribir en HL
+C 0xc71f sitio de paso
+C 0xc723 a la VRAM
+C 0xc72a prepara la VRAM para escribir en HL
+C 0xc731 a la VRAM
+C 0xc73f las filas
+C 0xc743 la primera fila
+C 0xc746 cuantas casillas ocupa la ventana a lo ancho
+C 0xc749 guarda las casillas de ancho
+C 0xc755 la direccion donde empieza la fila en la ventana
+C 0xc758 prepara la VRAM para escribir en HL
+C 0xc765 prepara la VRAM para escribir en HL
+C 0xc76b el color y su mascara
+C 0xc77a las columnas de la ventana
+C 0xc786 la primera columna
+C 0xc79d guarda las casillas de ancho
+C 0xc7b3 la fila A, como direccion de la VRAM
+C 0xc7b7 la primera columna
+C 0xc7ba la columna A, en casillas
+C 0xc7ee la direccion de la VRAM
+C 0xc7f4 la direccion de la VRAM
+C 0xc7f9 la direccion de la VRAM
+C 0xc801 pone la BIOS
+C 0xc807 pone toda la RAM
+C 0xc80a las ranuras con la BIOS
+C 0xc812 las ranuras con toda la RAM
+C 0xc81c pone la BIOS
+C 0xc825 graba un bloque de BC bytes desde DE
+C 0xc828 lo que ocupa
+C 0xc82b y byte alto
+C 0xc82e donde va
+C 0xc831 y byte alto
+C 0xc836 graba un bloque de BC bytes desde DE
+C 0xc839 pone toda la RAM
+C 0xc874 pone toda la RAM
+C 0xc87c pone la BIOS
+C 0xc880 la cabecera que se lee de la cinta
+C 0xc88c bit 6, sin (mas...); 7, dibujo pedido
+C 0xc895 escribe B letras desde HL
+C 0xc898 su nombre
+C 0xc89d escribe B letras desde HL
+C 0xc8a0 escribe un salto de linea
+C 0xc8a3 bit 6, sin (mas...); 7, dibujo pedido
+C 0xc8ae su nombre
+C 0xc8bb bit 6, sin (mas...); 7, dibujo pedido
+C 0xc8c4 escribe B letras desde HL
+C 0xc8c7 bit 6, sin (mas...); 7, dibujo pedido
+C 0xc8ce y byte alto
+C 0xc8d5 lo que ocupa el fichero
+C 0xc8db lo que ocupa el fichero
+C 0xc8e5 donde va
+C 0xc8e8 y byte alto
+C 0xc8ef donde va
+C 0xc8fb pone toda la RAM
+C 0xc94d pone toda la RAM
+C 0xc956 la letra A
+C 0xc971 bit 6, sin (mas...); 7, dibujo pedido
+C 0xc976 guarda 128: la localidad tiene dibujo
+C 0xc979 la marca 29: que se hace con los dibujos
+C 0xc97e los seis bytes de ventana del dibujo E
+C 0xc987 guarda 128: la localidad tiene dibujo
+C 0xc98a la trama, el borde y la ventana del dibujo
+C 0xc98d la marca 29: que se hace con los dibujos
+C 0xc994 borra la ventana y lleva el cursor arriba
+C 0xc997 va orden a orden por el dibujo E
+C 0xc99a la marca 29: que se hace con los dibujos
+C 0xc99e espera una tecla
+C 0xc9a1 el borde de antes
+C 0xc9a4 el borde, de color A
+C 0xc9a8 la marca 29: que se hace con los dibujos
+C 0xc9ad los seis bytes de ventana del dibujo E
+C 0xc9b3 los colores y la ventana que pide el dibujo
+C 0xc9b6 borra la ventana y lleva el cursor arriba
+C 0xc9ba como se pinta
+C 0xc9bf guarda como se pinta
+C 0xc9c5 guarda el borde de antes
+C 0xc9e1 que la ventana no se salga de la pantalla
+C 0xc9e9 guarda el color y su mascara
+C 0xc9ed guarda el punto donde esta el lapiz
+C 0xc9f1 bit 6, sin (mas...); 7, dibujo pedido
+C 0xc9fc la tabla de los dibujos
+C 0xca08 los signos
+C 0xca0e guarda la escala del trozo
+C 0xca14 guarda cuantos dibujos hay abiertos
+C 0xca17 ejecuta la orden de dibujo de IX
+C 0xca1f las ventanas de los dibujos
+C 0xca2d salta E bytes de dibujo
+C 0xca36 la orden
+C 0xca5d la orden
+C 0xca60 como se pinta
+C 0xca63 el segundo
+C 0xca66 el primer numero
+C 0xca69 pinta el punto
+C 0xca6e la orden
+C 0xca77 el punto a donde lleva el desplazamiento
+C 0xca7a guarda el punto donde esta el lapiz
+C 0xca7e salta tres bytes de dibujo
+C 0xca81 como se pinta
+C 0xca84 lo que se mueve, con su escala y sus signos
+C 0xca8b los signos
+C 0xca95 los signos
+C 0xca9d de un punto a otro
+C 0xcaa4 salta tres bytes de dibujo
+C 0xcab2 como se pinta
+C 0xcab8 guarda como se pinta
+C 0xcabc la orden
+C 0xcac4 el punto a donde lleva el desplazamiento
+C 0xcad3 rellena desde un punto, linea a linea, con la trama
+C 0xcad8 salta E bytes de dibujo
+C 0xcae3 la trama, o la columna
+C 0xcaec la letra
+C 0xcaf4 la orden
+C 0xcafb rellena desde un punto, linea a linea, con la trama
+C 0xcb00 salta E bytes de dibujo
+C 0xcb03 el color y su mascara
+C 0xcb07 el segundo
+C 0xcb15 la segunda trama, o el color
+C 0xcb1b la trama, o la columna
+C 0xcb25 prepara la VRAM para leer de HL
+C 0xcb2a sitio de paso
+C 0xcb39 prepara la VRAM para escribir en HL
+C 0xcb3c sitio de paso
+C 0xcb47 el primer numero
+C 0xcb53 salta E bytes de dibujo
+C 0xcb56 cuantos dibujos hay abiertos
+C 0xcb5f guarda cuantos dibujos hay abiertos
+C 0xcb62 guarda la escala del trozo
+C 0xcb65 guarda los signos del trozo
+C 0xcb70 guarda el dibujo que ha llamado al primero
+C 0xcb79 la escala del trozo
+C 0xcb80 la orden
+C 0xcb88 guarda la escala del trozo
+C 0xcb8b los signos del trozo
+C 0xcb98 el primer numero
+C 0xcb9c la tabla de los dibujos
+C 0xcbaa la orden
+C 0xcbad como se pinta
+C 0xcbb0 el primer numero
+C 0xcbb9 la letra
+C 0xcbbf la trama, o la columna
+C 0xcbc3 el segundo
+C 0xcbcd como se pinta
+C 0xcbda prepara la VRAM para leer de HL
+C 0xcbe0 sitio de paso
+C 0xcbf3 prepara la VRAM para escribir en HL
+C 0xcbf6 sitio de paso
+C 0xcc05 el color y su mascara
+C 0xcc09 prepara la VRAM para leer de HL
+C 0xcc0c sitio de paso
+C 0xcc11 lee de la VRAM
+C 0xcc1d prepara la VRAM para escribir en HL
+C 0xcc20 sitio de paso
+C 0xcc2d salta E bytes de dibujo
+C 0xcc30 el color y su mascara
+C 0xcc33 la orden
+C 0xcc44 el color y su mascara
+C 0xcc47 la orden
+C 0xcc4f cambia medio byte de color y apunta su mascara
+C 0xcc56 cambia medio byte de color y apunta su mascara
+C 0xcc5b cambia medio byte de color y apunta su mascara
+C 0xcc61 salta E bytes de dibujo
+C 0xcc6b cuantos dibujos hay abiertos
+C 0xcc74 guarda la escala del trozo
+C 0xcc7a guarda los signos del trozo
+C 0xcc84 salta E bytes de dibujo
+C 0xcc87 lo que se mueve, con su escala y sus signos
+C 0xcc8a el punto donde esta el lapiz
+C 0xcc8f los signos
+C 0xcc9c los signos
+C 0xccb5 la escala del trozo
+C 0xccbf el segundo
+C 0xccc7 el segundo
+C 0xccca multiplica por B y divide entre ocho
+C 0xccce el primer numero
+C 0xccd1 multiplica por B y divide entre ocho
+C 0xccd6 los signos del trozo
+C 0xccd9 la orden
+C 0xccdc guarda los signos
+C 0xccfc la trama
+C 0xcd02 guarda el punto donde se empieza a rellenar
+C 0xcd17 sitio de paso
+C 0xcd26 el punto donde se empieza a rellenar
+C 0xcd2c el bit del punto, y su direccion
+C 0xcd2f prepara la VRAM para leer de HL
+C 0xcd43 el bit del punto, y su direccion
+C 0xcd68 el bit del punto, y su direccion
+C 0xcd71 cuantos dibujos, uno dentro de otro
+C 0xcd96 prepara la VRAM para leer de HL
+C 0xcd9f los signos
+C 0xcda5 prepara la VRAM para leer de HL
+C 0xcdaa guarda el byte de la pantalla
+C 0xcdb1 prepara la VRAM para escribir en HL
+C 0xcdbe pone el color en el byte de ese punto
+C 0xcdde prepara la VRAM para leer de HL
+C 0xcde1 lee de la VRAM
+C 0xce0f prepara la VRAM para leer de HL
+C 0xce12 lee de la VRAM
+C 0xce26 prepara la VRAM para leer de HL
+C 0xce29 lee de la VRAM
+C 0xce3b a la VRAM
+C 0xce3e pone el color en el byte de ese punto
+C 0xce58 el punto donde se empieza a rellenar
+C 0xce69 la pila guardada
+C 0xce73 la direccion del punto
+C 0xceac el punto donde esta el lapiz
+C 0xcecb guarda el punto donde esta el lapiz
+C 0xcecf la direccion del punto
+C 0xceda prepara la VRAM para leer de HL
+C 0xcedd lee de la VRAM
+C 0xcedf como se pinta
+C 0xceee prepara la VRAM para escribir en HL
+C 0xcef6 el color y su mascara
+C 0xcefa prepara la VRAM para leer de HL
+C 0xcefd lee de la VRAM
+C 0xcf03 prepara la VRAM para escribir en HL
+C 0xcf37 guarda la palabra vacia
+C 0xcf3a guarda la pila al arrancar
+C 0xcf5c vuelve al principio
+L 0xb038 sale_con_error_1
+L 0xb07d di_el_error_1
+L 0xb08f di_el_error_2
+L 0xb0d9 al_principio_1
+L 0xb108 marcas_a_cero_1
+L 0xb124 coloca_objetos_1
+L 0xb13e describe_1
+L 0xb14b describe_2
+L 0xb1aa turno_1
+L 0xb1b2 turno_2
+L 0xb1ba turno_3
+L 0xb1c2 turno_4
+L 0xb1cf turno_5
+L 0xb1f2 pide_orden_1
+L 0xb1f7 pide_orden_2
+L 0xb225 no_puedes_1
+L 0xb268 mira_verbo_1
+L 0xb272 mira_nombre_1
+L 0xb2aa orden_siguiente_1
+L 0xb322 o_eq_1
+L 0xb32e o_noteq_1
+L 0xb34b o_adject1_1
+L 0xb388 dice_y_acaba_1
+L 0xb3b8 o_turns_1
+L 0xb3bd o_turns_2
+L 0xb3bf o_turns_3
+L 0xb3e2 o_dropall_1
+L 0xb3f0 o_dropall_2
+L 0xb430 coge_si_cabe_1
+L 0xb447 dice_y_sigue_1
+L 0xb44f dice_y_sigue_2
+L 0xb48a no_lo_tienes_1
+L 0xb48c no_lo_tienes_2
+L 0xb492 o_wear_1
+L 0xb51d escribe_el_texto_n_1
+L 0xb52b o_destroy_1
+L 0xb564 o_plus_1
+L 0xb56d o_minus_1
+L 0xb573 o_minus_2
+L 0xb58b marca_nueva_1
+L 0xb5d4 o_copyoo_1
+L 0xb5da o_copyoo_2
+L 0xb5dd o_copyoo_3
+L 0xb5e4 o_copyoo_4
+L 0xb5ec o_copyoo_5
+L 0xb5f8 segunda_marca_1
+L 0xb63d o_ink_1
+L 0xb75e pon_el_cursor_1
+L 0xb78f o_winat_1
+L 0xb79a o_winat_2
+L 0xb7a9 o_winsize_1
+L 0xb7da doall_siguiente_1
+L 0xb7f9 doall_siguiente_2
+L 0xb7fc doall_siguiente_3
+L 0xb809 doall_siguiente_4
+L 0xb872 o_autot_1
+L 0xb87b o_autot_2
+L 0xb89b o_takeout_1
+L 0xb8a3 o_takeout_2
+L 0xb8a5 o_takeout_3
+L 0xb8d6 o_reset_1
+L 0xb8eb o_reset_2
+L 0xb8ec o_reset_3
+L 0xb92d o_end_1
+L 0xb951 o_ramload_1
+L 0xb968 copia_objetos_1
+L 0xb9b1 pide_el_nombre_1
+L 0xb9c1 pide_el_nombre_2
+L 0xb9c2 pide_el_nombre_3
+L 0xb9c8 pide_el_nombre_4
+L 0xbac2 peso_que_llevas_1
+L 0xbad4 peso_que_llevas_2
+L 0xbad8 peso_que_llevas_3
+L 0xbadd peso_de_objeto_1
+L 0xbade peso_de_objeto_2
+L 0xbb0e pesa_con_lo_de_dentro_1
+L 0xbb18 pesa_con_lo_de_dentro_2
+L 0xbb1b pesa_con_lo_de_dentro_3
+L 0xbb1c pesa_con_lo_de_dentro_4
+L 0xbb26 pesa_con_lo_de_dentro_5
+L 0xbb46 donde_esta_1
+L 0xbb58 busca_en_dos_sitios_1
+L 0xbb5b busca_en_dos_sitios_2
+L 0xbb81 busca_en_dos_sitios_3
+L 0xbb85 busca_en_dos_sitios_4
+L 0xbb86 busca_en_dos_sitios_5
+L 0xbb87 busca_en_dos_sitios_6
+L 0xbb8f busca_en_un_sitio_1
+L 0xbbdc este_es_el_objeto_1
+L 0xbbe0 este_es_el_objeto_2
+L 0xbbea busca_nombre_1
+L 0xbbf0 busca_nombre_2
+L 0xbbfc busca_nombre_3
+L 0xbc22 lista_objetos_1
+L 0xbc50 lista_objetos_2
+L 0xbc56 lista_objetos_3
+L 0xbc59 lista_objetos_4
+L 0xbc69 uno_de_la_lista_1
+L 0xbc72 uno_de_la_lista_2
+L 0xbc75 uno_de_la_lista_3
+L 0xbc8d uno_de_la_lista_4
+L 0xbc95 fin_de_la_lista_1
+L 0xbcab busca_conexion_1
+L 0xbcd1 lee_orden_1
+L 0xbcf2 marcas_de_la_frase_1
+L 0xbcff marcas_de_la_frase_2
+L 0xbd03 palabra_a_palabra_1
+L 0xbd1f palabra_a_palabra_2
+L 0xbd25 palabra_a_palabra_3
+L 0xbd26 palabra_a_palabra_4
+L 0xbd2d palabra_a_palabra_5
+L 0xbd48 palabra_a_palabra_6
+L 0xbd66 fin_de_frase_1
+L 0xbd69 fin_de_frase_2
+L 0xbd72 fin_de_frase_3
+L 0xbd92 guarda_el_pronombre_1
+L 0xbd9d guarda_el_pronombre_2
+L 0xbdaa guarda_el_pronombre_3
+L 0xbdcf acaba_en_lo_1
+L 0xbdd7 acaba_en_lo_2
+L 0xbddd acaba_en_lo_3
+L 0xbe2a es_nombre_1
+L 0xbe30 es_nombre_2
+L 0xbe33 es_nombre_3
+L 0xbe5e segundo_nombre_1
+L 0xbe66 segundo_nombre_2
+L 0xbe7c busca_palabra_1
+L 0xbe82 busca_palabra_2
+L 0xbe8d busca_palabra_3
+L 0xbe94 busca_palabra_4
+L 0xbe9f busca_palabra_5
+L 0xbea8 compara_palabra_1
+L 0xbeae compara_palabra_2
+L 0xbeb5 compara_palabra_3
+L 0xbec4 compara_palabra_4
+L 0xbed0 es_letra_1
+L 0xbef4 nombre_del_objeto_1
+L 0xbf03 nombre_del_objeto_2
+L 0xbf0b nombre_del_objeto_3
+L 0xbf28 letra_quiza_mayuscula_1
+L 0xbf31 un_por_el_1
+L 0xbf32 un_por_el_2
+L 0xbf48 letra_del_nombre_1
+L 0xbf49 letra_del_nombre_2
+L 0xbf54 sitio_del_objeto_1
+L 0xbf6c al_azar_1
+L 0xbf78 al_azar_2
+L 0xbf7d al_azar_3
+L 0xbfb8 una_cifra_1
+L 0xbfc7 una_cifra_2
+L 0xbff5 escribe_texto_1
+L 0xc001 escribe_texto_2
+L 0xc026 pide_linea_1
+L 0xc049 edita_linea_1
+L 0xc09a edita_linea_2
+L 0xc0af espera_tecla_1
+L 0xc0d4 mira_tecla_1
+L 0xc0f1 mira_tecla_2
+L 0xc0f5 mira_tecla_3
+L 0xc115 mete_letra_1
+L 0xc132 mete_letra_2
+L 0xc172 linea_acabada_1
+L 0xc19a linea_acabada_2
+L 0xc1b4 linea_acabada_3
+L 0xc1be linea_acabada_4
+L 0xc1bf linea_acabada_5
+L 0xc1c2 linea_acabada_6
+L 0xc1c9 linea_acabada_7
+L 0xc1e8 cursor_izquierda_1
+L 0xc23e escribe_el_resto_1
+L 0xc256 vuelve_atras_1
+L 0xc270 cuantas_lineas_1
+L 0xc27b cuantas_lineas_2
+L 0xc28d cuanto_cabe_1
+L 0xc2b7 pulsa_una_tecla_1
+L 0xc2ca lee_tecla_1
+L 0xc2e2 espera_DE_1
+L 0xc2e6 espera_DE_2
+L 0xc2f5 espera_DE_3
+L 0xc2f9 espera_DE_4
+L 0xc388 mueve_el_cursor_1
+L 0xc38e mueve_el_cursor_2
+L 0xc3ae recorta_la_ventana_1
+L 0xc3d8 escribe_letra_1
+L 0xc3e0 escribe_letra_2
+L 0xc3ef letra_suelta_1
+L 0xc3f0 letra_suelta_2
+L 0xc402 letra_suelta_3
+L 0xc42c letra_suelta_4
+L 0xc43b letra_suelta_5
+L 0xc44e es_un_salto_1
+L 0xc45e es_un_mando_1
+L 0xc468 es_un_mando_2
+L 0xc476 es_un_mando_3
+L 0xc4a8 cuenta_lineas_1
+L 0xc4b4 cuenta_lineas_2
+L 0xc4c9 cuenta_lineas_3
+L 0xc4cc cuenta_lineas_4
+L 0xc504 letra_a_la_ventana_1
+L 0xc533 suelta_la_palabra_1
+L 0xc537 suelta_la_palabra_2
+L 0xc53e suelta_la_palabra_3
+L 0xc54f olvida_la_palabra_1
+L 0xc595 atras_1
+L 0xc5b2 atras_2
+L 0xc5c6 baja_de_linea_1
+L 0xc5da baja_de_linea_2
+L 0xc5f5 dibuja_letra_1
+L 0xc602 dibuja_letra_2
+L 0xc61c dibuja_letra_3
+L 0xc639 dibuja_letra_4
+L 0xc655 dibuja_letra_5
+L 0xc680 una_linea_de_letra_1
+L 0xc690 una_linea_de_letra_2
+L 0xc6d9 cursor_oculto_1
+L 0xc6f1 sube_la_ventana_1
+L 0xc701 sube_la_ventana_2
+L 0xc70f sube_la_ventana_3
+L 0xc722 sube_la_ventana_4
+L 0xc730 sube_la_ventana_5
+L 0xc73b sube_la_ventana_6
+L 0xc746 borra_la_ventana_1
+L 0xc752 borra_filas_1
+L 0xc75f borra_filas_2
+L 0xc76e borra_filas_3
+L 0xc7c4 sitio_de_la_fila_1
+L 0xc84b graba_bloque_1
+L 0xc871 cinta_cortada_1
+L 0xc874 cinta_cortada_2
+L 0xc880 carga_1
+L 0xc8b3 carga_2
+L 0xc8db carga_3
+L 0xc8e5 carga_4
+L 0xc8f3 carga_5
+L 0xc91e lee_bloque_1
+L 0xc94d cinta_mal_1
+L 0xca93 traza_la_linea_1
+L 0xca9d traza_la_linea_2
+L 0xcaa0 traza_la_linea_3
+L 0xcab1 modo_de_trazo_1
+L 0xcafb fill_con_trama_1
+L 0xcb14 pinta_un_bloque_1
+L 0xcb2d pinta_un_bloque_2
+L 0xcb3f pinta_un_bloque_3
+L 0xcb50 pinta_un_bloque_4
+L 0xcb6d d_gosub_1
+L 0xcb74 d_gosub_2
+L 0xcbd6 d_text_1
+L 0xcbe4 d_text_2
+L 0xcbfb d_text_3
+L 0xcc11 d_text_4
+L 0xcc25 d_text_5
+L 0xcc4f d_ink_1
+L 0xcc55 d_ink_2
+L 0xcc5b d_ink_3
+L 0xcc99 punto_nuevo_1
+L 0xcc9a punto_nuevo_2
+L 0xccaa punto_nuevo_3
+L 0xccb1 punto_nuevo_4
+L 0xccb3 punto_nuevo_5
+L 0xccc5 lee_desplazamiento_1
+L 0xccd6 lee_desplazamiento_2
+L 0xcce4 a_escala_1
+L 0xcd09 rellena_1
+L 0xcd1f rellena_2
+L 0xcd2c rellena_3
+L 0xcd3f rellena_4
+L 0xcd4f rellena_5
+L 0xcd50 rellena_6
+L 0xcd77 rellena_7
+L 0xcd7a rellena_8
+L 0xcd7b rellena_9
+L 0xcd93 rellena_10
+L 0xcd9e rellena_11
+L 0xcda5 rellena_12
+L 0xcdde rellena_13
+L 0xcde8 rellena_14
+L 0xcdfa rellena_15
+L 0xcdff rellena_16
+L 0xce00 rellena_17
+L 0xce07 rellena_18
+L 0xce34 rellena_19
+L 0xce4b rellena_20
+L 0xce4f rellena_21
+L 0xce58 rellena_22
+L 0xce69 rellena_23
+L 0xce91 recta_1
+L 0xce98 recta_2
+L 0xce9b recta_3
+L 0xcea1 recta_4
+L 0xcea8 recta_5
+L 0xceac recta_6
+L 0xceb9 recta_7
+L 0xcec4 recta_8
+L 0xcec6 recta_9
+L 0xced6 pinta_punto_1
+L 0xcee7 pinta_punto_2
+L 0xceed pinta_punto_3
+L 0xcf48 arranca_1

@@ -1,0 +1,10 @@
+B 0xdac6 Lo ultimo que se ejecuta de la cinta. El interprete se carga en 0xBA00 y se usa en 0xB000, justo detras de los dibujos.
+D 0xdac5 0xdac6 sobra_antes Un byte que no se copia
+L 0xdac6 sube_interprete Lleva el interprete a su sitio y lo arranca
+dac7 donde ha cargado
+daca donde va
+dacd 0x20C5 bytes
+dad2 las ranuras del BASIC
+dad8 y las de toda la RAM
+dadf al interprete
+D 0xdae2 0xdae4 sobran Dos bytes de mas

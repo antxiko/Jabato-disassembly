@@ -1,0 +1,142 @@
+{
+ "version": [
+  1,
+  21
+ ],
+ "blocks": [
+  {
+   "id": 53,
+   "head": "5453582e5249505045522020202020200f0000006d616b655453582076302e382e3162",
+   "info": "META TSX.RIPPER = makeTSX v0.8.1b"
+  },
+  {
+   "id": 53,
+   "head": "5453582e4c4f414420202020202020200900000052554e224341533a22",
+   "info": "META TSX.LOAD = RUN\"CAS:\""
+  },
+  {
+   "id": 53,
+   "head": "544f5345432e4e414d45202020202020480000004a616261746f20283139383929284176656e7475726173204144202d2044696e616d6963292845532928536964652042295b215d5b52554e274341532d275d5b76302e382e31625d",
+   "info": "META TOSEC.NAME = Jabato (1989)(Aventuras AD - Dinamic)(ES)(Side B)[!][RUN'CAS-'][v0.8.1b]"
+  },
+  {
+   "id": 50,
+   "head": "420009000f4a616261746f202873696465204229010744696e616d6963020c4176656e747572617320414403043139383904026573050467616d6506012d07012d08012d",
+   "info": "ARCHIVE 0x00=Jabato (side B) | 0x01=Dinamic | 0x02=Aventuras AD | 0x03=1989 | 0x04=es | 0x05=game | 0x06=- | 0x07=- | 0x08=-"
+  },
+  {
+   "id": 75,
+   "head": "6b04e2028f7cc405e2022454",
+   "info": "KCS  pause=1131ms pilot=31887x738T bit0=1476T bit1=738T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "pone": "eaeaeaeaeaeaeaeaeaea6a6162322020"
+  },
+  {
+   "id": 75,
+   "head": "e802bf02ff1d7f05bf022454",
+   "info": "KCS  pause=744ms pilot=7679x703T bit0=1407T bit1=703T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "que": "cargador"
+  },
+  {
+   "id": 75,
+   "head": "7204e2029c7cc405e2022454",
+   "info": "KCS  pause=1138ms pilot=31900x738T bit0=1476T bit1=738T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "pone": "d0d0d0d0d0d0d0d0d0d06a6162242020"
+  },
+  {
+   "id": 75,
+   "head": "e302c002fe1d8105c0022454",
+   "info": "KCS  pause=739ms pilot=7678x704T bit0=1409T bit1=704T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "que": "fichero",
+   "direcciones": [
+    40600,
+    47871,
+    40600
+   ]
+  },
+  {
+   "id": 75,
+   "head": "7404e102a17cc205e1022454",
+   "info": "KCS  pause=1140ms pilot=31905x737T bit0=1474T bit1=737T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "pone": "d0d0d0d0d0d0d0d0d0d0736c6f747320"
+  },
+  {
+   "id": 75,
+   "head": "e202bf02ff1d7f05bf022454",
+   "info": "KCS  pause=738ms pilot=7679x703T bit0=1407T bit1=703T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "que": "fichero",
+   "direcciones": [
+    36864,
+    37024,
+    36864
+   ]
+  },
+  {
+   "id": 75,
+   "head": "7604e1029d7cc305e1022454",
+   "info": "KCS  pause=1142ms pilot=31901x737T bit0=1475T bit1=737T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "pone": "d0d0d0d0d0d0d0d0d0d0703020202020"
+  },
+  {
+   "id": 75,
+   "head": "e102c002fd1d8105c0022454",
+   "info": "KCS  pause=737ms pilot=7677x704T bit0=1409T bit1=704T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "que": "fichero",
+   "direcciones": [
+    34816,
+    50976,
+    50945
+   ]
+  },
+  {
+   "id": 75,
+   "head": "7304e202a57cc405e2022454",
+   "info": "KCS  pause=1139ms pilot=31909x738T bit0=1476T bit1=738T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "pone": "d0d0d0d0d0d0d0d0d0d0703120202020"
+  },
+  {
+   "id": 75,
+   "head": "e502bf02fe1d7f05bf022454",
+   "info": "KCS  pause=741ms pilot=7678x703T bit0=1407T bit1=703T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "que": "fichero",
+   "direcciones": [
+    34816,
+    46898,
+    46867
+   ]
+  },
+  {
+   "id": 75,
+   "head": "7504e3029c7cc705e3022454",
+   "info": "KCS  pause=1141ms pilot=31900x739T bit0=1479T bit1=739T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "pone": "d0d0d0d0d0d0d0d0d0d0646d78202020"
+  },
+  {
+   "id": 75,
+   "head": "e202c102fe1d8305c1022454",
+   "info": "KCS  pause=738ms pilot=7678x705T bit0=1411T bit1=705T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "que": "fichero",
+   "direcciones": [
+    47616,
+    56035,
+    47616
+   ]
+  },
+  {
+   "id": 75,
+   "head": "7504e302987cc605e3022454",
+   "info": "KCS  pause=1141ms pilot=31896x739T bit0=1478T bit1=739T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "pone": "d0d0d0d0d0d0d0d0d0d0646d67322020"
+  },
+  {
+   "id": 75,
+   "head": "0000c102fe1d8305c1022454",
+   "info": "KCS  pause=0ms pilot=7678x705T bit0=1411T bit1=705T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "que": "fichero",
+   "direcciones": [
+    34816,
+    47524,
+    47491
+   ]
+  }
+ ]
+}

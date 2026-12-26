@@ -1,0 +1,12 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0xb713 El final del fichero: BLOAD lo arranca, y lleva a su sitio lo que se acaba de cargar.
+D 0xb712 0xb713 sobra_antes Un byte que no se copia
+L 0xb713 sube_datos_1b El segundo trozo, a 0x4000
+D 0xb731 0xb733 sobran Dos bytes de mas
+C 0xb714 las subranuras con toda la RAM (0xF978)
+C 0xb71a y las ranuras (0xF977)
+C 0xb71f donde ha cargado
+C 0xb722 donde va
+C 0xb725 cuanto
+C 0xb72a las ranuras del BASIC
+C 0xb728 copia 12050 bytes
