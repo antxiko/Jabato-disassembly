@@ -24,7 +24,7 @@ To play by typing orders on the command line: `python tools/partida.py a "COGER 
 | and data, named | 88,523 |
 | unidentified bytes | 0 |
 | instructions | 4,075 |
-| commented instructions | 1,620 (39.8%) |
+| commented instructions | 1,622 (39.8%) |
 | routines and labels | 630 |
 
 It has not been tried on a real MSX.
